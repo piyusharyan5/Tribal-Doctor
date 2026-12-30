@@ -1,0 +1,32 @@
+Not merged, check by hand: Acacia catechu (HIGHERRANK, GENUS)
+Not merged, check by hand: Crataeva nurvala (NONE, None)
+Not merged, check by hand: Dolichos biflorus (HIGHERRANK, GENUS)
+Not merged, check by hand: Eranda communis (NONE, None)
+Not merged, check by hand: Ficus infectoria (HIGHERRANK, GENUS)
+Merged Operculina turpethum into Operculina turpethum
+Not merged, check by hand: Solanum indicum (HIGHERRANK, GENUS)
+Not merged, check by hand: Ammania baccifera (FUZZY, SPECIES)
+Not merged, check by hand: Anemone obtusiloba (HIGHERRANK, GENUS)
+Not merged, check by hand: Asparagus sarmentosa (FUZZY, SPECIES)
+Not merged, check by hand: Tinosporia sinensis (NONE, None)
+Not merged, check by hand: Acacia concinna (HIGHERRANK, FAMILY)
+Not merged, check by hand: Acacia pennata (HIGHERRANK, GENUS)
+Not merged, check by hand: Ceropegia tuberosa (HIGHERRANK, GENUS)
+Not merged, check by hand: Elaeocarpus ganitrus (HIGHERRANK, GENUS)
+Not merged, check by hand: Grewia tiliaefolia (NONE, None)
+Merged Kalanchoe pinnata into Kalanchoe pinnata
+Not merged, check by hand: Maytenus emarginata (HIGHERRANK, FAMILY)
+Merged Ocimum americanum into Ocimum americanum
+Merged Aerva persica into Aerva javanica
+Merged Amorphophallus campanulatus into Amorphophallus paeoniifolius
+Merged Balanites roxburghii into Balanites aegyptiaca
+Not merged, check by hand: Bauhinia vahlii (HIGHERRANK, GENUS)
+Not merged, check by hand: Cryptolepis buchanani (FUZZY, SPECIES)
+Not merged, check by hand: Desmodium triflorum (HIGHERRANK, GENUS)
+Not merged, check by hand: Enhydra fluctuans (NONE, None)
+Merged Salmalia malabarica into Bombax ceiba
+Merged Artocarpus lakoocha into Artocarpus lacucha
+Merged Bergera koenigii into Murraya koenigii
+Not merged, check by hand: Acacia nilotica subsp. indica (EXACT, SUBSPECIES)
+Merged Ailanthus triphysa into Ailanthus triphysa
+Added 86641 species from Pl@ntNet (names only)

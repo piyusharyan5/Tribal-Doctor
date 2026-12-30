@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The microbial world — Tribal Doctor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="page-transition.css" />
+    <script>
+      try {
+        var nav = performance.getEntriesByType("navigation")[0];
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches &&
+            (sessionStorage.getItem("td-page-transition") || (nav && nav.type === "back_forward")))
+          document.documentElement.classList.add("pt-arriving");
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="shop.css" />
+    <link rel="stylesheet" href="plants.css" />
+  </head>
+  <body class="lib-page">
+    
+    <header class="navbar" id="navbar">
+      <div class="navbar-inner">
+        <a href="index.html" class="logo" aria-label="Tribal Doctor home"><span class="logo-text">TRIBAL DOCTOR</span></a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="syllabus.html" class="nav-link" data-nav-link><span>Syllabus</span></a>
+          <a href="plants.html" class="nav-link"><span>Explore Plants</span></a>
+          <a href="knowledge.html" class="nav-link"><span>Knowledge</span></a>
+          <a href="communities.html" class="nav-link"><span>Communities</span></a>
+        </nav>
+        <div class="nav-actions">
+          <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <nav class="mobile-menu-links" aria-label="Mobile">
+        <a href="syllabus.html">Syllabus</a>
+        <a href="plants.html">Explore Plants</a>
+        <a href="knowledge.html">Knowledge</a>
+        <a href="communities.html">Communities</a>
+      </nav>
+    </div>
+
+    <main>
+      <div class="page-head"><p class="eyebrow is-in">Semester I · MJ 1 · Microbiology · Unit 1</p><h1>The microbial world</h1><p>Draft chapter written from standard textbook knowledge. Not yet checked by faculty.</p></div>
+      <article class="container topic">
+<nav class="lib-note"><strong>In this chapter:</strong> <a href="#s1">Outcomes</a> · <a href="#s2">What counts as a microbe</a> · <a href="#s3">Systems of classification</a> · <a href="#s4">Comparing the groups</a> · <a href="#s5">Why it matters in Jharkhand</a> · <a href="#s6">Prokaryote and eukaryote</a> · <a href="#s7">Naming and identifying</a> · <a href="#s8">Endosymbiosis</a> · <a href="#s9">Field task</a></nav>
+<h2 id="s1">Outcomes</h2>
+<ul><li>Place the major microbial groups in a classification and justify each placement.</li></ul>
+<h2 id="s2">What counts as a microbe</h2>
+<p>Microbiology studies organisms and agents too small to be seen clearly by the unaided eye: bacteria, archaea, many algae and fungi, protozoa and viruses. Size is a practical boundary, not a taxonomic one. A mushroom is a fungus studied by mycologists, and viruses are not cells at all.</p>
+<h2 id="s3">Systems of classification</h2>
+<table><tr><th>System</th><th>Basis</th><th>Where microbes fall</th></tr><tr><td>Haeckel, three kingdoms (1866)</td><td>Level of body organisation</td><td>Protista</td></tr><tr><td>Whittaker, five kingdoms (1969)</td><td>Cell type, organisation, nutrition</td><td>Monera, Protista, Fungi</td></tr><tr><td>Woese, three domains (1990)</td><td>Ribosomal RNA sequences</td><td>Bacteria, Archaea, Eukarya</td></tr></table>
+<p>The three-domain system matters because it showed that two groups of prokaryotes, which look alike under a microscope, are separated by deep differences in rRNA, membrane lipids and transcription machinery.</p>
+<h2 id="s4">Comparing the groups</h2>
+<table><tr><th>Group</th><th>Cell plan</th><th>Nutrition</th><th>Example</th></tr><tr><td>Bacteria</td><td>Prokaryotic</td><td>Varied</td><td>Rhizobium</td></tr><tr><td>Archaea</td><td>Prokaryotic</td><td>Varied</td><td>Methanogens</td></tr><tr><td>Algae</td><td>Eukaryotic (cyanobacteria are prokaryotic)</td><td>Photosynthetic</td><td>Chlamydomonas</td></tr><tr><td>Fungi</td><td>Eukaryotic</td><td>Absorptive heterotrophs</td><td>Aspergillus</td></tr><tr><td>Viruses</td><td>Acellular</td><td>Obligate intracellular parasites</td><td>TMV</td></tr></table>
+<h2 id="s5">Why it matters in Jharkhand</h2>
+<p>Follow one crop or forest product and list the microbes that act on it: nitrogen fixers in legume root nodules, moulds that spoil stored seed, and the microbes that ferment traditional food and drink.</p>
+<h2 id="s6">Prokaryote and eukaryote</h2>
+<table><tr><th>Feature</th><th>Prokaryote</th><th>Eukaryote</th></tr><tr><td>Genetic material</td><td>Nucleoid, no envelope</td><td>Membrane-bound nucleus</td></tr><tr><td>Ribosomes</td><td>70S</td><td>80S in cytoplasm, 70S in organelles</td></tr><tr><td>Organelles</td><td>No membrane-bound organelles</td><td>Mitochondria, endomembranes, plastids in some</td></tr><tr><td>Division</td><td>Mostly binary fission</td><td>Mitosis and meiosis</td></tr></table>
+<h2 id="s7">Naming and identifying</h2>
+<p>A species name has two parts, genus and epithet, written in italics. Identification combines morphology, staining, biochemical tests and DNA sequences; in bacteria the 16S rRNA gene is the usual marker because every cell has it and it changes slowly. The prokaryotic species is harder to define than a plant species, since there is no sexual reproduction in the usual sense and genes move between lineages.</p>
+<h2 id="s8">Endosymbiosis</h2>
+<p>Mitochondria and chloroplasts carry their own circular DNA and 70S ribosomes and divide by fission. The endosymbiotic theory, developed strongly by Lynn Margulis, explains this: mitochondria descend from an alphaproteobacterium and chloroplasts from a cyanobacterium. It links the microbial world directly to every plant you study.</p>
+<h2 id="s9">Field task</h2>
+<p>Keep a week's log of microbial effects around your home. For each, state whether it is useful or harmful and what evidence you have. Do not open or taste spoiled material.</p>
+<h2>Exam practice</h2>
+<details><summary>Compare the five-kingdom and three-domain systems.</summary><p>Outline: Basis of each; position of prokaryotes; evidence from rRNA; position of viruses in neither.</p></details>
+<h2>Sources to check against</h2><p><a href="https://ranchiuniversity.ac.in/phocadownload/UGNEP2025/NEP_UG_Botany_2025.pdf" target="_blank" rel="noopener">Ranchi University syllabus</a>. Books it lists: Wiley et al., Prescott's Microbiology; Pelczar, Microbiology.</p>
+<p class="lib-source">Faculty review: pending.</p>
+<p class="pager"><span></span><a href="semester1.html">All Semester I</a><a href="s1-viruses.html">Viruses, viroids and prions →</a></p>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-bottom">
+        <span>© 2026 Tribal Doctor</span>
+        <span>Made with respect for knowledge, communities and biodiversity.</span>
+      </div>
+    </footer>
+
+    <script src="page-transition.js"></script>
+    <script src="chapter.js"></script>
+  </body>
+</html>

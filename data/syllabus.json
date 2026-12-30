@@ -1,0 +1,491 @@
+{
+ "source": "https://ranchiuniversity.ac.in/phocadownload/UGNEP2025/NEP_UG_Botany_2025.pdf",
+ "papers": [
+  {
+   "code": "SEC 2",
+   "title": "Minor Forest Produce",
+   "semester": "Semester II",
+   "units": [
+    {
+     "title": "1. Introduction",
+     "topics": "Forests of Jharkhand and minor forest produce.",
+     "groups": []
+    },
+    {
+     "title": "2. Forest produce of Jharkhand",
+     "topics": "",
+     "groups": [
+      {
+       "name": "Aromatic and medicinal",
+       "plants": [
+        {
+         "common": "Neem",
+         "hindi": "नीम",
+         "scientific": "Azadirachta indica",
+         "family": "Meliaceae",
+         "part": "Leaf, bark, seed oil",
+         "use": "Skin complaints; leaves as insect repellent",
+         "caution": "Swallowed seed oil has poisoned children"
+        },
+        {
+         "common": "Karanj",
+         "hindi": "करंज",
+         "scientific": "Pongamia pinnata",
+         "family": "Fabaceae",
+         "part": "Seed oil, leaf",
+         "use": "Oil applied for skin complaints; lamp oil",
+         "caution": "Seed and oil are not for eating"
+        },
+        {
+         "common": "Giloy",
+         "hindi": "गिलोय",
+         "scientific": "Tinospora cordifolia",
+         "family": "Menispermaceae",
+         "part": "Stem",
+         "use": "Traditional tonic; used for fevers",
+         "caution": "Liver injury has been reported"
+        },
+        {
+         "common": "Munga (Drumstick)",
+         "hindi": "मुनगा / सहजन",
+         "scientific": "Moringa oleifera",
+         "family": "Moringaceae",
+         "part": "Leaf, pod, flower",
+         "use": "Nutritious vegetable",
+         "caution": ""
+        },
+        {
+         "common": "Pudina",
+         "hindi": "पुदीना",
+         "scientific": "Mentha spicata",
+         "family": "Lamiaceae",
+         "part": "Leaf",
+         "use": "Flavouring; digestive complaints",
+         "caution": "Species to confirm: M. spicata or M. arvensis"
+        },
+        {
+         "common": "Van Tulsi",
+         "hindi": "वन तुलसी",
+         "scientific": "Ocimum gratissimum",
+         "family": "Lamiaceae",
+         "part": "Leaf",
+         "use": "Aromatic leaves used for coughs and colds",
+         "caution": "The name is used for more than one Ocimum; confirm locally"
+        },
+        {
+         "common": "Tulsi",
+         "hindi": "तुलसी",
+         "scientific": "Ocimum tenuiflorum",
+         "family": "Lamiaceae",
+         "part": "Leaf",
+         "use": "Coughs and colds; ritual plant",
+         "caution": "May add to the effect of blood-thinning or sugar-lowering medicines"
+        },
+        {
+         "common": "Sweet flag",
+         "hindi": "बच",
+         "scientific": "Acorus calamus",
+         "family": "Acoraceae",
+         "part": "Rhizome",
+         "use": "Traditionally used for voice and digestion",
+         "caution": "Some forms contain beta-asarone, which caused cancer in animal studies; do not consume"
+        },
+        {
+         "common": "Kalmegh",
+         "hindi": "कालमेघ",
+         "scientific": "Andrographis paniculata",
+         "family": "Acanthaceae",
+         "part": "Aerial parts",
+         "use": "Very bitter herb used for fevers",
+         "caution": "Fever may be malaria or dengue and needs testing; avoid in pregnancy"
+        },
+        {
+         "common": "Satavar",
+         "hindi": "शतावर",
+         "scientific": "Asparagus racemosus",
+         "family": "Asparagaceae",
+         "part": "Tuberous root",
+         "use": "Traditional nourishing tonic",
+         "caution": ""
+        },
+        {
+         "common": "Lemon grass",
+         "hindi": "लेमन ग्रास",
+         "scientific": "Cymbopogon citratus",
+         "family": "Poaceae",
+         "part": "Leaf",
+         "use": "Essential oil; herbal tea",
+         "caution": "Species to confirm: C. citratus or C. flexuosus"
+        }
+       ]
+      },
+      {
+       "name": "Nutritional",
+       "plants": [
+        {
+         "common": "Mushroom",
+         "hindi": "मशरूम",
+         "scientific": "Various fungi",
+         "family": "Fungi (not plants)",
+         "part": "Fruiting body",
+         "use": "Food",
+         "caution": "Wild mushrooms can be deadly; never eat one identified from a photo"
+        },
+        {
+         "common": "Mahua",
+         "hindi": "महुआ",
+         "scientific": "Madhuca longifolia",
+         "family": "Sapotaceae",
+         "part": "Flower",
+         "use": "Food and fermented drink",
+         "caution": ""
+        },
+        {
+         "common": "Imli",
+         "hindi": "इमली",
+         "scientific": "Tamarindus indica",
+         "family": "Fabaceae",
+         "part": "Fruit pulp",
+         "use": "Souring agent",
+         "caution": ""
+        },
+        {
+         "common": "Chironjee",
+         "hindi": "चिरौंजी",
+         "scientific": "Buchanania lanzan",
+         "family": "Anacardiaceae",
+         "part": "Seed kernel",
+         "use": "Edible kernel",
+         "caution": ""
+        },
+        {
+         "common": "Kathal",
+         "hindi": "कटहल",
+         "scientific": "Artocarpus heterophyllus",
+         "family": "Moraceae",
+         "part": "Fruit, seed",
+         "use": "Vegetable and fruit",
+         "caution": ""
+        }
+       ]
+      },
+      {
+       "name": "Oil yielding",
+       "plants": [
+        {
+         "common": "Sal",
+         "hindi": "साल / सखुआ",
+         "scientific": "Shorea robusta",
+         "family": "Dipterocarpaceae",
+         "part": "Seed",
+         "use": "Seed fat",
+         "caution": ""
+        },
+        {
+         "common": "Mahua seed",
+         "hindi": "डोरी",
+         "scientific": "Madhuca longifolia",
+         "family": "Sapotaceae",
+         "part": "Seed",
+         "use": "Cooking and lamp oil",
+         "caution": ""
+        },
+        {
+         "common": "Neem seed",
+         "hindi": "निंबोली",
+         "scientific": "Azadirachta indica",
+         "family": "Meliaceae",
+         "part": "Seed",
+         "use": "Oil for soap and pest control",
+         "caution": "Do not swallow the oil"
+        },
+        {
+         "common": "Karanj seed",
+         "hindi": "करंज",
+         "scientific": "Pongamia pinnata",
+         "family": "Fabaceae",
+         "part": "Seed",
+         "use": "Non-edible oil",
+         "caution": "Not for eating"
+        },
+        {
+         "common": "Kusum",
+         "hindi": "कुसुम",
+         "scientific": "Schleichera oleosa",
+         "family": "Sapindaceae",
+         "part": "Seed",
+         "use": "Seed oil; also a lac host tree",
+         "caution": ""
+        },
+        {
+         "common": "Castor",
+         "hindi": "अरंडी",
+         "scientific": "Ricinus communis",
+         "family": "Euphorbiaceae",
+         "part": "Seed",
+         "use": "Industrial and medicinal oil",
+         "caution": "Seeds are highly poisonous (ricin)"
+        }
+       ]
+      },
+      {
+       "name": "Fruit trees",
+       "plants": [
+        {
+         "common": "Kendu",
+         "hindi": "केंदु",
+         "scientific": "Diospyros melanoxylon",
+         "family": "Ebenaceae",
+         "part": "Fruit, leaf",
+         "use": "Fruit eaten; leaves used to roll bidi",
+         "caution": ""
+        },
+        {
+         "common": "Ber",
+         "hindi": "बेर",
+         "scientific": "Ziziphus mauritiana",
+         "family": "Rhamnaceae",
+         "part": "Fruit",
+         "use": "Edible fruit",
+         "caution": ""
+        },
+        {
+         "common": "Sahtoot",
+         "hindi": "शहतूत",
+         "scientific": "Morus alba",
+         "family": "Moraceae",
+         "part": "Fruit, leaf",
+         "use": "Edible fruit; leaves feed silkworms",
+         "caution": ""
+        },
+        {
+         "common": "Mango",
+         "hindi": "आम",
+         "scientific": "Mangifera indica",
+         "family": "Anacardiaceae",
+         "part": "Fruit",
+         "use": "Edible fruit",
+         "caution": ""
+        },
+        {
+         "common": "Jamun",
+         "hindi": "जामुन",
+         "scientific": "Syzygium cumini",
+         "family": "Myrtaceae",
+         "part": "Fruit, seed",
+         "use": "Edible fruit",
+         "caution": ""
+        },
+        {
+         "common": "Piyar",
+         "hindi": "पियार",
+         "scientific": "Buchanania lanzan",
+         "family": "Anacardiaceae",
+         "part": "Fruit",
+         "use": "Fruit of the chironji tree",
+         "caution": ""
+        },
+        {
+         "common": "Karonda",
+         "hindi": "करौंदा",
+         "scientific": "Carissa carandas",
+         "family": "Apocynaceae",
+         "part": "Fruit",
+         "use": "Pickles and food",
+         "caution": ""
+        },
+        {
+         "common": "Carambola",
+         "hindi": "कमरख",
+         "scientific": "Averrhoa carambola",
+         "family": "Oxalidaceae",
+         "part": "Fruit",
+         "use": "Edible fruit",
+         "caution": "Harmful to people with kidney disease"
+        }
+       ]
+      },
+      {
+       "name": "Leafy vegetables",
+       "plants": [
+        {
+         "common": "Chakor Sag",
+         "hindi": "चकोड़",
+         "scientific": "Senna tora",
+         "family": "Fabaceae",
+         "part": "Young leaf",
+         "use": "Leafy vegetable",
+         "caution": "Local name: confirm the species"
+        },
+        {
+         "common": "Beng Sag",
+         "hindi": "बेंग साग",
+         "scientific": "Centella asiatica",
+         "family": "Apiaceae",
+         "part": "Leaf",
+         "use": "Leafy vegetable",
+         "caution": "Local name: confirm the species"
+        },
+        {
+         "common": "Konar Sag",
+         "hindi": "कोयनार",
+         "scientific": "Bauhinia purpurea",
+         "family": "Fabaceae",
+         "part": "Young leaf",
+         "use": "Leafy vegetable",
+         "caution": "Local name: confirm the species"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "3. Source and use",
+     "topics": "Gums, resins, katha, dyes, tannins, oils and how they are extracted.",
+     "groups": []
+    },
+    {
+     "title": "4. Post-harvest technology",
+     "topics": "Cleaning, packing, storage and processing.",
+     "groups": []
+    },
+    {
+     "title": "5. Marketing",
+     "topics": "PACS, Vyapaar Mandal societies, minor forest produce co-operatives, women's self-help groups and NGOs.",
+     "groups": []
+    },
+    {
+     "title": "6. Forest conservation",
+     "topics": "",
+     "groups": []
+    },
+    {
+     "title": "7. Strategy for management",
+     "topics": "",
+     "groups": []
+    },
+    {
+     "title": "8. Livelihoods",
+     "topics": "Bamboos, canes and grasses.",
+     "groups": []
+    },
+    {
+     "title": "9. Sustainable development",
+     "topics": "",
+     "groups": []
+    }
+   ]
+  },
+  {
+   "code": "MJ 5",
+   "title": "IKS, Plant Taxonomy and Economic Botany",
+   "semester": "Semester IV (ethnobotany units shown)",
+   "units": [
+    {
+     "title": "IKS 1. Ancient texts",
+     "topics": "Plants in the Charak and Sushruta Samhitas; indigenous naming.",
+     "groups": []
+    },
+    {
+     "title": "IKS 2. Ethnobotany and indigenous knowledge",
+     "topics": "Plants in tribal customs, rituals and healthcare; sacred groves; AYUSH and TKDL; field methods.",
+     "groups": []
+    },
+    {
+     "title": "IKS 3. Plants in spirituality and rituals",
+     "topics": "",
+     "groups": [
+      {
+       "name": "Ritual plants",
+       "plants": [
+        {
+         "common": "Tulsi",
+         "hindi": "तुलसी",
+         "scientific": "Ocimum tenuiflorum",
+         "family": "Lamiaceae",
+         "part": "Whole plant",
+         "use": "Household worship",
+         "caution": ""
+        },
+        {
+         "common": "Peepal",
+         "hindi": "पीपल",
+         "scientific": "Ficus religiosa",
+         "family": "Moraceae",
+         "part": "Whole tree",
+         "use": "Sacred tree",
+         "caution": ""
+        },
+        {
+         "common": "Banyan",
+         "hindi": "बरगद",
+         "scientific": "Ficus benghalensis",
+         "family": "Moraceae",
+         "part": "Whole tree",
+         "use": "Sacred tree",
+         "caution": ""
+        },
+        {
+         "common": "Saal",
+         "hindi": "साल / सखुआ",
+         "scientific": "Shorea robusta",
+         "family": "Dipterocarpaceae",
+         "part": "Flower, leaf",
+         "use": "Flowers central to Sarhul; leaf plates",
+         "caution": ""
+        },
+        {
+         "common": "Karam",
+         "hindi": "करम",
+         "scientific": "Haldina cordifolia",
+         "family": "Rubiaceae",
+         "part": "Branch",
+         "use": "Worshipped at the Karam festival",
+         "caution": "Species to confirm with local teachers"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "IKS 4. Agriculture and environment",
+     "topics": "Panchagavya and Jeevamrut.",
+     "groups": [
+      {
+       "name": "Pest management",
+       "plants": [
+        {
+         "common": "Neem",
+         "hindi": "नीम",
+         "scientific": "Azadirachta indica",
+         "family": "Meliaceae",
+         "part": "Leaf, seed",
+         "use": "Botanical pest management",
+         "caution": ""
+        },
+        {
+         "common": "Tulsi",
+         "hindi": "तुलसी",
+         "scientific": "Ocimum tenuiflorum",
+         "family": "Lamiaceae",
+         "part": "Leaf",
+         "use": "Botanical pest management",
+         "caution": ""
+        },
+        {
+         "common": "Vitex (Nirgundi)",
+         "hindi": "निर्गुंडी",
+         "scientific": "Vitex negundo",
+         "family": "Lamiaceae",
+         "part": "Leaf",
+         "use": "Protecting stored grain",
+         "caution": "Species to confirm"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

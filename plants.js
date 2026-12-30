@@ -471,8 +471,4 @@
     $("count").textContent = "Could not load the plants. Open this page through a local server, not by double-clicking it.";
   });
 
-  // Optional: the library still works if this file fails to load.
-  load("data/drug_herb_interactions.json")
-    .then((d) => { herbs = new Set(d.herbs.map((h) => h.scientific_name.toLowerCase())); })
-    .catch(() => {});
 })();

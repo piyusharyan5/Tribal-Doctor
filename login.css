@@ -66,3 +66,8 @@
 .auth-or::before, .auth-or::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .35; }
 .auth-providers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .auth-providers .btn { background: rgba(255, 255, 255, .7); border: 1px solid var(--border); }
+
+/* ---- logo-only sign-in buttons ---- */
+.auth-providers { display: flex; justify-content: center; gap: 16px; }
+.portal .auth-providers .btn { display: flex; align-items: center; justify-content: center; min-width: 60px; height: 60px; padding: 0 16px; border-radius: 100px; margin: 0; }
+.auth-providers img { width: 24px; height: 24px; object-fit: contain; pointer-events: none; }

@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="plants.css" />
     <link rel="stylesheet" href="login.css" />
   </head>
-  <body class="lib-page">
+  <body class="lib-page login-page">
     
     <header class="navbar" id="navbar">
       <div class="navbar-inner">
@@ -53,15 +53,19 @@
       <div class="page-head"><p class="eyebrow is-in">Tribal Doctor</p><h1>Welcome <em>in.</em></h1><p>Choose how you use Tribal Doctor, then sign in with Google.</p></div>
       <div class="container portal">
         <p class="portal-note" id="login-msg" role="alert"></p>
-        <div class="portal-grid" id="roles">
-          <section class="portal-card role-card">
+        <div id="roles">
+          <div class="role-switch" role="group" aria-label="Choose who you are">
+            <button type="button" data-view="student" aria-pressed="true">Student</button>
+            <button type="button" data-view="teacher" aria-pressed="false">Teacher</button>
+          </div>
+          <section class="portal-card role-card" data-panel="student">
             <p class="role-tag">Student</p>
             <h2>Learn your plants</h2>
             <ul><li>Semester-wise study notes</li><li>Plant library and identification</li><li>Your own student panel</li></ul>
             <button class="btn btn-primary" type="button" data-login="student">Continue with Google as student</button>
             <small>First time? You will build your profile next.</small>
           </section>
-          <section class="portal-card role-card role-teacher">
+          <section class="portal-card role-card role-teacher" data-panel="teacher" hidden>
             <p class="role-tag">Teacher</p>
             <h2>Guide your class</h2>
             <ul><li>See every registered student</li><li>Block or unblock access</li><li>Open all course material</li></ul>

@@ -198,6 +198,17 @@ function start() {
   }
 }
 
+// Student view first; the switch shows the teacher view.
+document.querySelectorAll("[data-view]").forEach((tab) =>
+  tab.addEventListener("click", () => {
+    const view = tab.dataset.view;
+    document.querySelectorAll("[data-view]").forEach((t) => t.setAttribute("aria-pressed", String(t === tab)));
+    document.querySelectorAll("[data-panel]").forEach((p) => (p.hidden = p.dataset.panel !== view));
+    document.body.classList.toggle("teacher-view", view === "teacher");
+    say("");
+  }),
+);
+
 // Sent here from a private page: say why.
 if (loginPage && new URLSearchParams(location.search).has("next")) say("⚠ Please log in first to open that page.");
 

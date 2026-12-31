@@ -26,6 +26,7 @@
     ".td-sound[aria-pressed=true] i{animation:td-bar .9s ease-in-out infinite alternate}" +
     ".td-sound i:nth-child(2){animation-delay:-.6s!important}.td-sound i:nth-child(3){animation-delay:-.2s!important}.td-sound i:nth-child(4){animation-delay:-.8s!important}" +
     "@keyframes td-bar{from{height:5px}to{height:22px}}" +
+    ".footer-bottom{padding-bottom:88px!important}" +
     "@media (prefers-reduced-motion:reduce){.td-leaf{display:none}.td-sound i{animation:none!important}.td-sound[aria-pressed=true] i{height:16px}}";
   document.head.appendChild(style);
 

@@ -10,6 +10,13 @@ service cloud.firestore {
         && exists(/databases/$(database)/documents/teachers/$(request.auth.token.email));
     }
 
+    function validName(v) {
+      return v is string && v.size() <= 60 && v.matches("^\\p{L}[\\p{L}\\p{M} .'-]{2,59}$");
+    }
+    function validCollege(v) {
+      return v is string && v.matches("^\\p{L}[\\p{L}\\p{M} .,'&()-]{2,99}$");
+    }
+
     // One document per teacher; the document ID is the teacher's email.
     // Add these by hand in the Firebase console. The website cannot write them.
     match /teachers/{email} {
@@ -37,6 +44,31 @@ service cloud.firestore {
       allow update: if isTeacher()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['blocked'])
         && request.resource.data.blocked is bool;
+      // Students may edit their own details, but not roll number, email or blocked.
+      allow update: if signedIn() && request.auth.uid == uid
+        && resource.data.get('blocked', false) == false
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'semester', 'college'])
+        && validName(request.resource.data.name)
+        && validCollege(request.resource.data.college)
+        && request.resource.data.semester in ['1', '2', '3', '4', '5', '6', '7', '8'];
+    }
+
+    // Picture and preferences. The owner writes; teachers can view.
+    match /profiles/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || isTeacher());
+      allow list: if isTeacher();
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['photo', 'bio', 'theme', 'leaves', 'name', 'college'])
+        && request.resource.data.photo is string
+        && request.resource.data.photo.size() < 60000
+        && (request.resource.data.photo == ''
+            || request.resource.data.photo.matches('^data:image/jpeg;base64,[A-Za-z0-9+/=]+$'))
+        && request.resource.data.bio is string && request.resource.data.bio.size() <= 200
+        && request.resource.data.theme in ['forest', 'ocean', 'plum', 'clay', 'night']
+        && request.resource.data.leaves is bool
+        && (!('name' in request.resource.data) || validName(request.resource.data.name))
+        && (!('college' in request.resource.data) || request.resource.data.college == ''
+            || validCollege(request.resource.data.college));
     }
   }
 }

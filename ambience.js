@@ -30,6 +30,11 @@
     "@media (prefers-reduced-motion:reduce){.td-leaf{display:none}.td-sound i{animation:none!important}.td-sound[aria-pressed=true] i{height:16px}}";
   document.head.appendChild(style);
 
+  try {
+    if (localStorage.getItem("td-leaves") === "off") document.documentElement.classList.add("td-no-leaves");
+  } catch (e) {}
+  style.textContent += "html.td-no-leaves .td-leaf{display:none}";
+
   // ---- leaves ----
   var colours = ["#4f7a52", "#7d9a4e", "#c08a3e", "#a8553a"];
   var count = innerWidth < 700 ? 8 : 16;

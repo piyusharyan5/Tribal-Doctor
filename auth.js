@@ -264,36 +264,17 @@ function start() {
       a.href = me.role + ".html";
       (a.querySelector("span") || a).textContent = "My panel";
     });
-    if ($("#who")) $("#who").textContent = (me.name || user.displayName || user.email) + " (" + (me.rollNo || user.email) + ")";
     if ($("#logout")) $("#logout").addEventListener("click", logout);
     if ($("[data-private]")) $("[data-private]").hidden = false;
     unlock();
-    if (needs === "teacher") await listStudents();
-  }
-
-  async function listStudents() {
-    const rows = (await getDocs(collection(db, "students"))).docs
-      .map((d) => ({ id: d.id, ...d.data() }))
-      .sort((a, b) => a.rollNo.localeCompare(b.rollNo, undefined, { numeric: true }));
-    $("#count").textContent = rows.length ? rows.length + " registered" : "No students have signed up yet.";
-    $("#list").replaceChildren(...rows.map((s) => {
-      const tr = document.createElement("tr");
-      [s.rollNo, s.name, s.semester || "", s.college || "", s.email, s.blocked ? "Blocked" : "Active"].forEach((v) => (tr.insertCell().textContent = v));
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = s.blocked ? "Unblock" : "Block";
-      button.onclick = async () => {
-        if (!s.blocked && !confirm("Block " + s.name + " (" + s.rollNo + ")?")) return;
-        try {
-          await updateDoc(doc(db, "students", s.id), { blocked: !s.blocked });
-          await listStudents();
-        } catch (e) {
-          alert(e.message);
-        }
-      };
-      tr.insertCell().append(button);
-      return tr;
-    }));
+    if ($("#panel")) {
+      try {
+        const panel = await import("./panel.js");
+        await panel.open({ db, user, me, collection, doc, getDoc, getDocs, setDoc, updateDoc });
+      } catch (e) {
+        $("#who").textContent = "The panel could not load: " + (e.code || e.message);
+      }
+    }
   }
 }
 

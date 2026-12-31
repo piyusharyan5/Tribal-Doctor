@@ -20,8 +20,9 @@
     </script>
     <link rel="stylesheet" href="shop.css" />
     <link rel="stylesheet" href="plants.css" />
+    <link rel="stylesheet" href="panel.css" />
   </head>
-  <body class="lib-page">
+  <body class="lib-page panel-page">
     
     <header class="navbar" id="navbar">
       <div class="navbar-inner">
@@ -50,16 +51,40 @@
     </div>
 
     <main>
-      <div class="page-head"><p class="eyebrow is-in">Teacher panel</p><h1>My <em>students.</em></h1><p>See who has signed up and control their access.</p></div>
-      <div class="container portal">
-        <p class="portal-bar"><span id="who">Checking your login…</span> <button class="btn btn-primary" id="logout" type="button">Log out</button></p>
+      <div class="container portal" id="panel" data-accent="forest">
         <div data-private="teacher" hidden>
-        <h2>Students</h2>
-        <p id="count">Loading…</p>
-        <div style="overflow-x:auto"><table class="portal-table"><thead><tr><th>Roll number</th><th>Name</th><th>Semester</th><th>College</th><th>Email</th><th>Status</th><th>Action</th></tr></thead><tbody id="list"></tbody></table></div>
-        <h2>Course material</h2>
-        <nav class="sem-nav" aria-label="Semesters"><a href="semester1.html">Sem I</a><a href="semester2.html">Sem II</a><a href="semester3.html">Sem III</a><a href="semester4.html">Sem IV</a><a href="semester5.html">Sem V</a><a href="semester6.html">Sem VI</a><a href="semester7.html">Sem VII</a><a href="semester8.html">Sem VIII</a></nav>
+        <section class="hero">
+          <span class="avatar" id="avatar"></span>
+          <div class="hero-text"><h1 id="greeting">Welcome</h1><p id="details"></p><p id="bio"></p></div>
+          <div class="hero-actions"><button type="button" id="edit">Edit profile</button><button type="button" id="logout">Log out</button></div>
+        </section>
+        <p class="portal-note" id="panel-msg" role="status"></p>
+        <form class="portal-card" id="editor" hidden novalidate>
+            <h2>Edit profile</h2>
+            <div class="photo-row"><span class="avatar" id="preview"></span>
+              <label>Profile picture<input type="file" id="photo" accept="image/*" /></label>
+              <button type="button" class="btn" id="remove-photo">Remove picture</button></div>
+            <label>Full name<input name="name" required maxlength="60" /></label>
+            <label>College<input name="college" maxlength="100" /></label>
+            <label>About me<textarea name="bio" rows="3" maxlength="200"></textarea></label>
+            <fieldset class="swatches"><legend>Panel colour</legend><label><input type="radio" name="theme" value="forest" /> Forest</label><label><input type="radio" name="theme" value="ocean" /> Ocean</label><label><input type="radio" name="theme" value="plum" /> Plum</label><label><input type="radio" name="theme" value="clay" /> Clay</label><label><input type="radio" name="theme" value="night" /> Night</label></fieldset>
+            <label class="check"><input type="checkbox" name="leaves" /> Show falling leaves</label>
+            <button class="btn btn-primary" type="submit">Save changes</button>
+            <button class="btn" type="button" id="close">Cancel</button>
+        </form>
+        <div class="tiles">
+          <div class="tile"><span>Registered students</span><strong id="total">–</strong></div>
+          <div class="tile"><span>Active</span><strong id="active">–</strong></div>
+          <div class="tile"><span>Blocked</span><strong id="blocked">–</strong></div>
         </div>
+        <h2>My students</h2>
+        <input id="search" type="search" placeholder="Search by name, roll number, college or email" aria-label="Search students" />
+        <p id="count">Loading…</p>
+        <div style="overflow-x:auto"><table class="portal-table"><thead><tr><th>Photo</th><th>Roll number</th><th>Name</th><th>Semester</th><th>College</th><th>Email</th><th>Status</th><th>Action</th></tr></thead><tbody id="list"></tbody></table></div>
+        <h2>Course material</h2>
+        <nav class="sem-grid" aria-label="Semesters"><a href="semester1.html">Semester I</a><a href="semester2.html">Semester II</a><a href="semester3.html">Semester III</a><a href="semester4.html">Semester IV</a><a href="semester5.html">Semester V</a><a href="semester6.html">Semester VI</a><a href="semester7.html">Semester VII</a><a href="semester8.html">Semester VIII</a></nav>
+        </div>
+        <p class="portal-bar" id="who"></p>
       </div>
     </main>
 

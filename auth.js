@@ -16,6 +16,24 @@ function goToLogin(keepPage) {
   location.replace("login.html" + (keepPage && here ? "?next=" + encodeURIComponent(here) : ""));
 }
 
+// What each profile box accepts. firestore.rules checks the same things.
+const FIELDS = {
+  name: [/^\p{L}[\p{L}\p{M} .'-]{2,59}$/u, "Enter your name using letters only (at least 3)."],
+  rollNo: [/^[0-9]{1,15}$/, "Roll number must be digits only."],
+  semester: [/^[1-8]$/, "Choose your semester."],
+  college: [/^\p{L}[\p{L}\p{M} .,'&()-]{2,99}$/u, "Enter the college name without numbers or symbols."],
+};
+
+function check(input) {
+  const value = input.value.trim().replace(/\s+/g, " ");
+  const [pattern, message] = FIELDS[input.name];
+  const ok = pattern.test(value);
+  const note = $('[data-for="' + input.name + '"]');
+  note.textContent = ok ? note.dataset.hint : message;
+  input.setAttribute("aria-invalid", String(!ok));
+  return ok ? value : null;
+}
+
 // Firestore can wait for ever if the database is missing or unreachable.
 const inTime = (work) => Promise.race([work, new Promise((_, fail) =>
   setTimeout(() => fail(new Error("the database did not respond")), 10000))]);
@@ -111,10 +129,22 @@ function start() {
     if (!form.elements.name.value) form.elements.name.value = user.displayName || "";
     $("#register-who").textContent = "Signed in as " + user.email;
     $("#cancel").onclick = async () => { await signOut(auth); form.reset(); $("#roles").hidden = false; say(""); };
+    const inputs = Object.keys(FIELDS).map((key) => form.elements[key]);
+    inputs.forEach((input) => {
+      input.oninput = () => {
+        if (input.name === "rollNo") input.value = input.value.replace(/[^0-9]/g, "");
+        if (input.hasAttribute("aria-invalid")) check(input);
+      };
+      input.onchange = () => check(input);
+    });
     form.onsubmit = async (e) => {
       e.preventDefault();
-      const data = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, v.trim()]));
-      if (Object.values(data).some((v) => !v)) return say("Fill in every box.");
+      const values = inputs.map(check);
+      if (values.includes(null)) {
+        inputs[values.indexOf(null)].focus();
+        return say("Correct the boxes marked in red.");
+      }
+      const data = Object.fromEntries(inputs.map((input, i) => [input.name, values[i]]));
       say("Saving your profile…");
       try {
         await inTime(setDoc(doc(db, "students", user.uid), {

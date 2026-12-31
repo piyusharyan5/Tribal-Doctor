@@ -1,0 +1,20 @@
+.login-intro { max-width: 620px; margin: 0 auto 8px; text-align: center; color: var(--forest); }
+#roles { max-width: 920px; margin: 0 auto; }
+.role-card { position: relative; gap: 16px; padding: 36px 32px; box-shadow: 0 12px 32px rgba(24, 63, 50, .08); transition: transform .2s, box-shadow .2s; }
+.role-card:hover { transform: translateY(-4px); box-shadow: 0 20px 44px rgba(24, 63, 50, .16); }
+.role-tag { align-self: flex-start; margin: 0; padding: 5px 14px; border-radius: 100px; border: 1px solid currentColor; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.portal .role-card h2 { font-size: 34px; line-height: 1.1; }
+.role-card ul { margin: 0 0 8px; padding: 0; list-style: none; }
+.role-card li { position: relative; padding: 7px 0 7px 26px; }
+.role-card li::before { content: "✓"; position: absolute; left: 0; font-weight: 700; }
+.role-card small { text-align: center; opacity: .75; }
+.role-teacher { background: var(--forest); border-color: var(--forest); color: #f3ebdd; }
+.portal .role-teacher h2 { color: #f3ebdd; }
+.role-teacher .btn { background: #f3ebdd; border-color: #f3ebdd; color: var(--forest); }
+.role-card .btn:focus-visible { outline: 3px solid #c9785f; outline-offset: 3px; }
+#register.portal-card { max-width: 520px; margin: 0 auto; box-shadow: 0 12px 32px rgba(24, 63, 50, .08); }
+.field-error { min-height: 1.2em; margin-top: -2px; font-size: 13px; font-weight: 500; color: #a33b25; }
+.portal-card [aria-invalid="true"] { border-color: #a33b25; }
+#login-msg { max-width: 920px; margin: 0 auto 20px; text-align: center; }
+#login-msg:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .role-card { transition: none; } .role-card:hover { transform: none; } }

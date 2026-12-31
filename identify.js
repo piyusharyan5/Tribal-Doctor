@@ -29,7 +29,8 @@
    ========================================================================== */
 
 const API_URL =
-  location.port === "8000" ? "/identify" : "http://localhost:8000/identify";
+  location.hostname === "localhost" && location.port !== "8000"
+    ? "http://localhost:8000/identify" : "/identify";
 
 const ACCEPTED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const MAX_MATCHES = 4; // best match + up to 3 alternatives

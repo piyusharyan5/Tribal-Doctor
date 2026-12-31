@@ -5,7 +5,7 @@
   "use strict";
 
   // Same convention as the Identify feature: backend on localhost:8000.
-  const API = location.port === "8000" ? "" : "http://localhost:8000";
+ const API = location.hostname === "localhost" && location.port !== "8000" ? "http://localhost:8000" : "";
   const TYPES = ["image/jpeg", "image/png", "image/webp"];
   const MAX_BYTES = 10 * 1024 * 1024;
   const RISK_LABEL = { low: "Low risk", moderate: "Moderate risk", high: "High risk" };

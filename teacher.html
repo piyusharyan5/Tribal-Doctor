@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script src="guard.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Teacher — Tribal Doctor</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -48,29 +49,15 @@
     </div>
 
     <main>
-      <div class="page-head"><p class="eyebrow is-in">Teacher panel</p><h1>My <em>students.</em></h1><p>Add students and reset their passwords.</p></div>
+      <div class="page-head"><p class="eyebrow is-in">Teacher panel</p><h1>My <em>students.</em></h1><p>See who has signed up and control their access.</p></div>
       <div class="container portal">
         <p class="portal-bar"><span id="who">Checking your login…</span> <button class="btn btn-primary" id="logout" type="button">Log out</button></p>
         <div data-private="teacher" hidden>
-        <div class="portal-grid">
-        <form class="portal-card" id="add-form">
-          <h2>Add a student</h2>
-          <label>Full name<input name="name" required maxlength="80" /></label>
-          <label>Roll number<input name="username" required maxlength="40" /></label>
-          <button class="btn btn-primary" type="submit">Create account</button>
-          <p class="msg" role="alert"></p>
-        </form>
-        <form class="portal-card" id="password-form">
-          <h2>Change password</h2>
-          <label>Current password<input name="old" type="password" autocomplete="current-password" required /></label>
-          <label>New password (8 or more characters)<input name="new" type="password" autocomplete="new-password" required minlength="8" maxlength="200" /></label>
-          <button class="btn btn-primary" type="submit">Save password</button>
-          <p class="msg" role="alert"></p>
-        </form>
-        </div>
-        <p class="portal-note" id="temp" role="status" hidden></p>
         <h2>Students</h2>
-        <table class="portal-table"><thead><tr><th>Roll number</th><th>Name</th><th>Actions</th></tr></thead><tbody id="list"></tbody></table>
+        <p id="count">Loading…</p>
+        <div style="overflow-x:auto"><table class="portal-table"><thead><tr><th>Roll number</th><th>Name</th><th>Email</th><th>Status</th><th>Action</th></tr></thead><tbody id="list"></tbody></table></div>
+        <h2>Course material</h2>
+        <nav class="sem-nav" aria-label="Semesters"><a href="semester1.html">Sem I</a><a href="semester2.html">Sem II</a><a href="semester3.html">Sem III</a><a href="semester4.html">Sem IV</a><a href="semester5.html">Sem V</a><a href="semester6.html">Sem VI</a><a href="semester7.html">Sem VII</a><a href="semester8.html">Sem VIII</a></nav>
         </div>
       </div>
     </main>
@@ -84,6 +71,5 @@
 
     <script src="page-transition.js"></script>
     <script src="chapter.js"></script>
-    <script src="portal.js"></script>
   </body>
 </html>

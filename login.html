@@ -48,26 +48,28 @@
     </div>
 
     <main>
-      <div class="page-head"><p class="eyebrow is-in">Tribal Doctor</p><h1>Log <em>in.</em></h1><p>Choose your panel.</p></div>
+      <div class="page-head"><p class="eyebrow is-in">Tribal Doctor</p><h1>Log <em>in.</em></h1><p>Sign in with Google to open the site.</p></div>
       <div class="container portal">
         <div class="portal-grid">
-          <form class="portal-card" data-login="student">
+          <div class="portal-card">
             <h2>Student</h2>
-            <p>Your teacher gives you your first password.</p>
-            <label>Roll number<input name="username" autocomplete="username" required maxlength="40" /></label>
-            <label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="200" /></label>
-            <button class="btn btn-primary" type="submit">Log in as student</button>
-            <p class="msg" role="alert"></p>
-          </form>
-          <form class="portal-card" data-login="teacher">
+            <p>New here? Your account is made the first time you sign in.</p>
+            <button class="btn btn-primary" type="button" data-login="student">Continue with Google as student</button>
+          </div>
+          <div class="portal-card">
             <h2>Teacher</h2>
-            <p>Manage your students' accounts.</p>
-            <label>Username<input name="username" autocomplete="username" required maxlength="40" /></label>
-            <label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="200" /></label>
-            <button class="btn btn-primary" type="submit">Log in as teacher</button>
-            <p class="msg" role="alert"></p>
-          </form>
+            <p>Only emails registered as teachers can enter.</p>
+            <button class="btn btn-primary" type="button" data-login="teacher">Continue with Google as teacher</button>
+          </div>
         </div>
+        <form class="portal-card" id="register" hidden style="max-width:480px;margin-top:24px">
+          <h2>One more step</h2>
+          <p id="register-who"></p>
+          <label>Roll number<input name="rollNo" required maxlength="40" /></label>
+          <button class="btn btn-primary" type="submit">Create student account</button>
+          <button class="btn" type="button" id="cancel">Use another account</button>
+        </form>
+        <p class="portal-note" id="login-msg" role="alert"></p>
       </div>
     </main>
 
@@ -80,6 +82,6 @@
 
     <script src="page-transition.js"></script>
     <script src="chapter.js"></script>
-    <script src="portal.js"></script>
+    <script type="module" src="auth.js"></script>
   </body>
 </html>

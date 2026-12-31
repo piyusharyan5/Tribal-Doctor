@@ -94,5 +94,5 @@ def identify(file: UploadFile = File(...)):
         file_path.unlink(missing_ok=True)
 
 
-# Logins (/api/...) and the website, mounted last so the routes above win.
+# The website, mounted last so the routes above win.
 app.mount("/", portal_app)

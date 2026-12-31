@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script src="guard.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Student — Tribal Doctor</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -52,15 +53,7 @@
       <div class="container portal">
         <p class="portal-bar"><span id="who">Checking your login…</span> <button class="btn btn-primary" id="logout" type="button">Log out</button></p>
         <div data-private="student" hidden>
-        <p class="portal-note" id="must-change" hidden>You are using a temporary password. Please change it below.</p>
         <nav class="sem-nav" aria-label="Semesters"><a href="semester1.html">Sem I</a><a href="semester2.html">Sem II</a><a href="semester3.html">Sem III</a><a href="semester4.html">Sem IV</a><a href="semester5.html">Sem V</a><a href="semester6.html">Sem VI</a><a href="semester7.html">Sem VII</a><a href="semester8.html">Sem VIII</a></nav>
-        <form class="portal-card" id="password-form">
-          <h2>Change password</h2>
-          <label>Current password<input name="old" type="password" autocomplete="current-password" required /></label>
-          <label>New password (8 or more characters)<input name="new" type="password" autocomplete="new-password" required minlength="8" maxlength="200" /></label>
-          <button class="btn btn-primary" type="submit">Save password</button>
-          <p class="msg" role="alert"></p>
-        </form>
         </div>
       </div>
     </main>
@@ -74,6 +67,5 @@
 
     <script src="page-transition.js"></script>
     <script src="chapter.js"></script>
-    <script src="portal.js"></script>
   </body>
 </html>

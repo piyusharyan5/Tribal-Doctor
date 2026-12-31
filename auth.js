@@ -37,7 +37,7 @@ async function profile(db, user) {
 function start() {
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
-  const db = getFirestore(app);
+  const db = getFirestore(app, "tribaldoctor");
   let wanted = null; // which button was pressed
   let leaving = false;
 

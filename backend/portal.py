@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 # Only these may be downloaded. Never serve backend/, dot files or the database.
-PUBLIC_DIRS = {"assets", "images", "data"}
+PUBLIC_DIRS = {"assets", "images", "data", "lost"}
 PUBLIC_TYPES = {".html", ".css", ".js", ".json", ".png", ".jpg", ".jpeg", ".webp", ".gif",
                 ".svg", ".ico", ".woff", ".woff2", ".mp4", ".webm", ".mp3"}
 

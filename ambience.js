@@ -1,4 +1,4 @@
-// Falling leaves and a soft wind-and-birds sound. No image or audio files needed.
+// Falling leaves, and background sound from assets/ambience.mp3.
 (function () {
   "use strict";
   var KEY = "td-sound"; // "off" once the visitor mutes
@@ -18,9 +18,15 @@
     ".td-leaf svg{display:block;width:100%;animation:td-sway ease-in-out infinite alternate}" +
     "@keyframes td-fall{to{transform:translateY(calc(100vh + 80px))}}" +
     "@keyframes td-sway{from{transform:translateX(-28px) rotate(-40deg)}to{transform:translateX(28px) rotate(50deg)}}" +
-    ".td-sound{position:fixed;left:16px;bottom:16px;z-index:60;padding:10px 16px;border-radius:100px;border:1px solid #d9cdb8;" +
-    "background:#fbf7ee;color:#183f32;font:600 13px/1 sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15)}" +
-    "@media (prefers-reduced-motion:reduce){.td-leaf{display:none}}";
+    ".td-sound{position:fixed;left:18px;bottom:18px;z-index:60;width:52px;height:52px;display:flex;align-items:center;justify-content:center;gap:3px;" +
+    "padding:0;border-radius:50%;border:1px solid #d9cdb8;background:#fbf7ee;color:#183f32;cursor:pointer;box-shadow:0 6px 18px rgba(24,63,50,.22);transition:transform .2s,background .3s}" +
+    ".td-sound:hover{transform:scale(1.08)}.td-sound:focus-visible{outline:3px solid #c9785f;outline-offset:3px}" +
+    ".td-sound i{width:3px;height:6px;border-radius:3px;background:currentColor;transition:height .3s}" +
+    ".td-sound[aria-pressed=true]{background:#183f32;border-color:#183f32;color:#f3ebdd}" +
+    ".td-sound[aria-pressed=true] i{animation:td-bar .9s ease-in-out infinite alternate}" +
+    ".td-sound i:nth-child(2){animation-delay:-.6s!important}.td-sound i:nth-child(3){animation-delay:-.2s!important}.td-sound i:nth-child(4){animation-delay:-.8s!important}" +
+    "@keyframes td-bar{from{height:5px}to{height:22px}}" +
+    "@media (prefers-reduced-motion:reduce){.td-leaf{display:none}.td-sound i{animation:none!important}.td-sound[aria-pressed=true] i{height:16px}}";
   document.head.appendChild(style);
 
   // ---- leaves ----
@@ -42,106 +48,48 @@
     document.body.appendChild(leaf);
   }
 
-  // ---- sound ----
-  var Audio = window.AudioContext || window.webkitAudioContext;
-  if (!Audio) return;
-  var ctx, out;
-
-  function wind() {
-    var buffer = ctx.createBuffer(1, ctx.sampleRate * 4, ctx.sampleRate);
-    var data = buffer.getChannelData(0);
-    for (var i = 0, last = 0; i < data.length; i++) {
-      last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02;
-      data[i] = last * 3.5;
-    }
-    var source = ctx.createBufferSource();
-    source.buffer = buffer;
-    source.loop = true;
-    var filter = ctx.createBiquadFilter();
-    filter.type = "lowpass";
-    filter.frequency.value = 500;
-    var gust = ctx.createOscillator();
-    var depth = ctx.createGain();
-    gust.frequency.value = 0.08; // one slow gust every 12 seconds or so
-    depth.gain.value = 250;
-    gust.connect(depth).connect(filter.frequency);
-    var level = ctx.createGain();
-    level.gain.value = 0.25;
-    source.connect(filter).connect(level).connect(out);
-    source.start();
-    gust.start();
-  }
-
-  function chirp() {
-    if (ctx.state === "running") {
-      var pitch = 2400 + Math.random() * 1600;
-      var notes = 2 + Math.floor(Math.random() * 4);
-      for (var i = 0; i < notes; i++) {
-        var at = ctx.currentTime + i * 0.16;
-        var tone = ctx.createOscillator();
-        var level = ctx.createGain();
-        tone.frequency.setValueAtTime(pitch, at);
-        tone.frequency.exponentialRampToValueAtTime(pitch * 1.35, at + 0.09);
-        level.gain.setValueAtTime(0.0001, at);
-        level.gain.exponentialRampToValueAtTime(0.035, at + 0.02);
-        level.gain.exponentialRampToValueAtTime(0.0001, at + 0.11);
-        tone.connect(level).connect(out);
-        tone.start(at);
-        tone.stop(at + 0.12);
-      }
-    }
-    setTimeout(chirp, 2500 + Math.random() * 5000);
-  }
+  // ---- sound: your own file, looped ----
+  var sound = new Audio("assets/ambience.mp3");
+  sound.loop = true;
+  sound.volume = 0.35; // 0 is silent, 1 is full
 
   var button = document.createElement("button");
   button.type = "button";
   button.className = "td-sound";
+  button.innerHTML = "<i></i><i></i><i></i><i></i>";
+  button.setAttribute("aria-label", "Background sound");
   document.body.appendChild(button);
 
-  function playing() {
-    return !!ctx && ctx.state === "running" && saved() !== "off";
-  }
   function label() {
-    button.textContent = playing() ? "🔊 Sound on" : "🔇 Sound off";
-    button.setAttribute("aria-pressed", String(playing()));
+    button.title = sound.paused ? "Turn sound on" : "Turn sound off";
+    button.setAttribute("aria-pressed", String(!sound.paused));
   }
   function play() {
-    if (saved() === "off") return;
-    if (!ctx) {
-      ctx = new Audio();
-      out = ctx.createGain();
-      out.gain.setValueAtTime(0, ctx.currentTime);
-      out.gain.linearRampToValueAtTime(0.6, ctx.currentTime + 3); // fade in
-      out.connect(ctx.destination);
-      ctx.onstatechange = label;
-      wind();
-      chirp();
-    }
-    ctx.resume().then(label, label);
+    if (saved() === "off" || document.hidden) return;
+    sound.play().catch(label); // browsers block sound until the visitor touches the page
   }
+  sound.onplay = sound.onpause = label;
+  sound.onerror = function () { button.remove(); }; // no file, no button
 
   button.addEventListener("click", function () {
-    if (playing()) {
-      saved("off");
-      ctx.suspend();
-    } else {
+    if (sound.paused) {
       saved("on");
       play();
+    } else {
+      saved("off");
+      sound.pause();
     }
-    label();
   });
 
-  // Browsers only allow sound after the visitor has touched the page.
   function first(e) {
-    if (e.target !== button) play();
+    if (e.target !== button && sound.paused) play();
   }
   addEventListener("pointerdown", first);
   addEventListener("keydown", first);
   document.addEventListener("visibilitychange", function () {
-    if (!ctx) return;
-    if (document.hidden) ctx.suspend();
+    if (document.hidden) sound.pause();
     else play();
   });
-  play(); // works straight away if the browser already allows it
   label();
+  play(); // works straight away if the browser already allows it
 })();

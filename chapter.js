@@ -22,6 +22,14 @@
       (a, r, p) => `About ${num(Math.floor(a / ((r / 100) * (p / 100))))} plants, before paths and spares.`],
     fert: ["Fertigation: nitrogen source", [["Target N (ppm)", 100], ["Water (litres)", 1000], ["N in the fertiliser (%)", 46]],
       (ppm, l, pct) => (pct > 100 ? "The percentage cannot exceed 100." : `${num((ppm * l) / (pct * 10))} g of fertiliser. Confirm the rate with your supervisor before use.`)],
+    colon: ["Root colonisation", [["Intersections with fungus", 62], ["Intersections examined", 100]],
+      (c, n) => (c > n ? "Colonised intersections cannot exceed those examined." : `Colonisation: ${num((100 * c) / n)}%`)],
+    yield: ["Essential oil yield", [["Oil obtained (mL)", 4], ["Plant material (g)", 500]],
+      (o, g) => `${num((100 * o) / g)} mL per 100 g. State whether the material was fresh or dry.`],
+    moisture: ["Drying loss", [["Weight before drying (kg)", 10], ["Weight after drying (kg)", 3]],
+      (a, b) => (b > a ? "Dry weight cannot exceed fresh weight." : `${num((100 * (a - b)) / a)}% of the fresh weight was lost.`)],
+    share: ["Producer's share", [["Price received by the producer (Rs)", 40], ["Price paid by the consumer (Rs)", 100]],
+      (f, c) => (f > c ? "The producer price is higher than the consumer price. Check the figures and units." : `Share: ${num((100 * f) / c)}% of the final price. The rest covers costs and margins.`)],
   };
 
   document.querySelectorAll("[data-calc]").forEach((box) => {

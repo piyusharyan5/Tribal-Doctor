@@ -1,6 +1,5 @@
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
 from pathlib import Path
 import requests
 import shutil
@@ -8,15 +7,8 @@ import tempfile
 
 from recognition import recognize_plant
 from medicine_routes import router as medicine_router
+from portal import app as portal_app
 
-
-# Project layout:
-#   van-vaidya/
-#     backend/   <- this file, recognition.py, plantnet.py, ...
-#     data/plants.json
-#     frontend/index.html
-BASE_DIR = Path(__file__).resolve().parent.parent
-FRONTEND_DIR = BASE_DIR / "frontend"
 
 ALLOWED_TYPES = {
     "image/jpeg": ".jpg",
@@ -102,6 +94,5 @@ def identify(file: UploadFile = File(...)):
         file_path.unlink(missing_ok=True)
 
 
-# Serve the frontend at http://localhost:8000/ (mounted last so API routes win).
-if FRONTEND_DIR.exists():
-    app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
+# Logins (/api/...) and the website, mounted last so the routes above win.
+app.mount("/", portal_app)

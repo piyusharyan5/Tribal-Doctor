@@ -16,6 +16,10 @@ function goToLogin(keepPage) {
   location.replace("login.html" + (keepPage && here ? "?next=" + encodeURIComponent(here) : ""));
 }
 
+// Firestore can wait for ever if the database is missing or unreachable.
+const inTime = (work) => Promise.race([work, new Promise((_, fail) =>
+  setTimeout(() => fail(new Error("the database did not respond")), 10000))]);
+
 // After login, only ever return to a page of this site.
 function destination(role) {
   const next = new URLSearchParams(location.search).get("next") || "";
@@ -50,22 +54,30 @@ function start() {
       try {
         const google = new GoogleAuthProvider();
         google.setCustomParameters({ prompt: "select_account" });
-        await signInWithPopup(auth, google);
+        say("Waiting for Google sign-in…");
+        const { user } = await signInWithPopup(auth, google);
+        handle(user); // also covers an account that was already signed in
       } catch (e) {
         say(e.code === "auth/popup-closed-by-user" ? "Sign-in was cancelled." : "Sign-in failed: " + (e.code || e.message));
       }
     }),
   );
 
-  onAuthStateChanged(auth, async (user) => {
-    if (leaving) return;
+  let checking = null; // the account being checked right now
+
+  onAuthStateChanged(auth, handle);
+
+  async function handle(user) {
+    if (leaving || (user && checking === user.uid)) return;
     if (!user) {
       if (!loginPage) return goToLogin(true);
       if ($("#register")) $("#register").hidden = true;
       return;
     }
+    checking = user.uid;
     try {
-      const me = await profile(db, user);
+      if (loginPage) say("Checking your account…");
+      const me = await inTime(profile(db, user));
       if (loginPage) return await onLogin(user, me);
       if (me.role === "new" || me.role === "blocked") return goToLogin(false);
       if (needs && me.role !== needs) return location.replace(me.role + ".html");
@@ -75,8 +87,10 @@ function start() {
       if (loginPage) say(text);
       else if ($("#who")) { $("#who").textContent = text; unlock(); }
       else goToLogin(true);
+    } finally {
+      checking = null;
     }
-  });
+  }
 
   async function onLogin(user, me) {
     if (wanted === "teacher" && me.role !== "teacher") {
@@ -89,22 +103,25 @@ function start() {
     }
     if (me.role !== "new") return location.replace(destination(me.role));
 
-    // First visit: a student gives a roll number once.
+    // First visit: the profile builder.
     const form = $("#register");
+    say("");
+    $("#roles").hidden = true;
     form.hidden = false;
+    if (!form.elements.name.value) form.elements.name.value = user.displayName || "";
     $("#register-who").textContent = "Signed in as " + user.email;
-    $("#cancel").onclick = async () => { await signOut(auth); say(""); };
+    $("#cancel").onclick = async () => { await signOut(auth); form.reset(); $("#roles").hidden = false; say(""); };
     form.onsubmit = async (e) => {
       e.preventDefault();
-      const rollNo = new FormData(form).get("rollNo").trim();
-      if (!rollNo) return say("Enter your roll number.");
+      const data = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, v.trim()]));
+      if (Object.values(data).some((v) => !v)) return say("Fill in every box.");
+      say("Saving your profile…");
       try {
-        await setDoc(doc(db, "students", user.uid), {
-          name: (user.displayName || user.email).slice(0, 100),
+        await inTime(setDoc(doc(db, "students", user.uid), {
+          ...data,
           email: user.email,
-          rollNo,
           createdAt: serverTimestamp(),
-        });
+        }));
         location.replace(destination("student"));
       } catch (err) {
         say("Could not create your account: " + (err.code || err.message));
@@ -118,7 +135,7 @@ function start() {
       a.href = me.role + ".html";
       (a.querySelector("span") || a).textContent = "My panel";
     });
-    if ($("#who")) $("#who").textContent = (user.displayName || user.email) + " (" + (me.rollNo || user.email) + ")";
+    if ($("#who")) $("#who").textContent = (me.name || user.displayName || user.email) + " (" + (me.rollNo || user.email) + ")";
     if ($("#logout")) $("#logout").addEventListener("click", logout);
     if ($("[data-private]")) $("[data-private]").hidden = false;
     unlock();
@@ -132,7 +149,7 @@ function start() {
     $("#count").textContent = rows.length ? rows.length + " registered" : "No students have signed up yet.";
     $("#list").replaceChildren(...rows.map((s) => {
       const tr = document.createElement("tr");
-      [s.rollNo, s.name, s.email, s.blocked ? "Blocked" : "Active"].forEach((v) => (tr.insertCell().textContent = v));
+      [s.rollNo, s.name, s.semester || "", s.college || "", s.email, s.blocked ? "Blocked" : "Active"].forEach((v) => (tr.insertCell().textContent = v));
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = s.blocked ? "Unblock" : "Block";
@@ -150,6 +167,9 @@ function start() {
     }));
   }
 }
+
+// Sent here from a private page: say why.
+if (loginPage && new URLSearchParams(location.search).has("next")) say("⚠ Please log in first to open that page.");
 
 if (!firebaseConfig.apiKey.startsWith("PASTE")) start();
 else if (loginPage) say("Firebase is not set up yet. Paste your config into firebase-config.js.");

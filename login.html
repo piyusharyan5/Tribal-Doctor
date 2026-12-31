@@ -50,7 +50,8 @@
     <main>
       <div class="page-head"><p class="eyebrow is-in">Tribal Doctor</p><h1>Log <em>in.</em></h1><p>Sign in with Google to open the site.</p></div>
       <div class="container portal">
-        <div class="portal-grid">
+        <p class="portal-note" id="login-msg" role="alert"></p>
+        <div class="portal-grid" id="roles">
           <div class="portal-card">
             <h2>Student</h2>
             <p>New here? Your account is made the first time you sign in.</p>
@@ -62,14 +63,16 @@
             <button class="btn btn-primary" type="button" data-login="teacher">Continue with Google as teacher</button>
           </div>
         </div>
-        <form class="portal-card" id="register" hidden style="max-width:480px;margin-top:24px">
-          <h2>One more step</h2>
+        <form class="portal-card" id="register" hidden style="max-width:480px;margin:0 auto">
+          <h2>Build your profile</h2>
           <p id="register-who"></p>
+          <label>Full name<input name="name" required maxlength="100" autocomplete="name" /></label>
           <label>Roll number<input name="rollNo" required maxlength="40" /></label>
-          <button class="btn btn-primary" type="submit">Create student account</button>
+          <label>Semester<select name="semester" required><option value="">Choose…</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+          <label>College<input name="college" required maxlength="100" /></label>
+          <button class="btn btn-primary" type="submit">Save profile</button>
           <button class="btn" type="button" id="cancel">Use another account</button>
         </form>
-        <p class="portal-note" id="login-msg" role="alert"></p>
       </div>
     </main>
 

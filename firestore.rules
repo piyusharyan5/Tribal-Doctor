@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function isTeacher() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/teachers/$(request.auth.token.email));
+    }
+
+    // One document per teacher; the document ID is the teacher's email.
+    // Add these by hand in the Firebase console. The website cannot write them.
+    match /teachers/{email} {
+      allow get: if signedIn() && request.auth.token.email == email;
+      allow write: if false;
+    }
+
+    match /students/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || isTeacher());
+      allow list: if isTeacher();
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'email', 'rollNo', 'semester', 'college', 'createdAt'])
+        && request.resource.data.keys().hasAll(['name', 'email', 'rollNo', 'semester', 'college', 'createdAt'])
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.name is string && request.resource.data.name.size() <= 100
+        && request.resource.data.rollNo is string
+        && request.resource.data.rollNo.size() > 0 && request.resource.data.rollNo.size() <= 40
+        && request.resource.data.semester in ['1', '2', '3', '4', '5', '6', '7', '8']
+        && request.resource.data.college is string
+        && request.resource.data.college.size() > 0 && request.resource.data.college.size() <= 100
+        && request.resource.data.createdAt == request.time;
+      // Teachers may only block or unblock a student.
+      allow update: if isTeacher()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['blocked'])
+        && request.resource.data.blocked is bool;
+    }
+  }
+}

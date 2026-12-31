@@ -267,7 +267,7 @@ function start() {
     if ($("#logout")) $("#logout").addEventListener("click", logout);
     if ($("[data-private]")) $("[data-private]").hidden = false;
     unlock();
-    if ($("#panel")) {
+    if (needs && $("#panel")) { // only the student and teacher pages
       try {
         const panel = await import("./panel.js");
         await panel.open({ db, user, me, collection, doc, getDoc, getDocs, setDoc, updateDoc });

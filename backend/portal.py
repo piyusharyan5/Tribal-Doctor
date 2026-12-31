@@ -26,8 +26,8 @@ async def site(request):
             or (len(parts) > 1 and parts[0] not in PUBLIC_DIRS)
             or target.suffix.lower() not in PUBLIC_TYPES
             or not target.is_relative_to(ROOT) or not target.is_file()):
-        return PlainTextResponse("Not found", status_code=404)
-    return FileResponse(target)
+                return PlainTextResponse("Not found", status_code=404)
+    return FileResponse(target, headers={"Cache-Control": "no-cache"})
 
 
 app = Starlette(routes=[Route("/{path:path}", site)])

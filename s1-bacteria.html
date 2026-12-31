@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="ambience.js" defer></script>
+    <script src="guard.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bacteria and their relatives — Tribal Doctor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="page-transition.css" />
+    <script>
+      try {
+        var nav = performance.getEntriesByType("navigation")[0];
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches &&
+            (sessionStorage.getItem("td-page-transition") || (nav && nav.type === "back_forward")))
+          document.documentElement.classList.add("pt-arriving");
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="shop.css" />
+    <link rel="stylesheet" href="plants.css" />
+  </head>
+  <body class="lib-page">
+    
+    <header class="navbar" id="navbar">
+      <div class="navbar-inner">
+        <a href="index.html" class="logo" aria-label="Tribal Doctor home"><span class="logo-text">TRIBAL DOCTOR</span></a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="syllabus.html" class="nav-link" data-nav-link><span>Syllabus</span></a>
+          <a href="plants.html" class="nav-link"><span>Explore Plants</span></a>
+          <a href="knowledge.html" class="nav-link"><span>Knowledge</span></a>
+          <a href="communities.html" class="nav-link"><span>Communities</span></a>
+          <a href="login.html" class="nav-link"><span>Log in</span></a>
+        </nav>
+        <div class="nav-actions">
+          <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <nav class="mobile-menu-links" aria-label="Mobile">
+        <a href="syllabus.html">Syllabus</a>
+        <a href="plants.html">Explore Plants</a>
+        <a href="knowledge.html">Knowledge</a>
+        <a href="communities.html">Communities</a>
+        <a href="login.html">Log in</a>
+      </nav>
+    </div>
+
+    <main>
+      <div class="page-head"><p class="eyebrow is-in">Semester I · MJ 1 · Microbiology · Unit 3</p><h1>Bacteria and their relatives</h1><p>Draft chapter written from standard textbook knowledge. Not yet checked by faculty.</p></div>
+      <article class="container topic">
+<nav class="lib-note"><strong>In this chapter:</strong> <a href="#s1">Outcomes</a> · <a href="#s2">Discovery and groups</a> · <a href="#s3">Cell structure</a> · <a href="#s4">Nutrition</a> · <a href="#s5">Reproduction and gene transfer</a> · <a href="#s6">Growth curve</a> · <a href="#s7">Conjugation in detail</a> · <a href="#s8">Nitrogen and plants</a> · <a href="#s9">Shapes and arrangements</a> · <a href="#s10">Flagellar arrangements</a> · <a href="#s11">The Gram stain step by step</a> · <a href="#s12">Endospores</a> · <a href="#s13">Antibiotic resistance</a> · <a href="#s14">Field task</a></nav>
+<h2 id="s1">Outcomes</h2>
+<ul><li>Relate cell structure to function.</li><li>Distinguish nutritional types and the three routes of gene transfer.</li></ul>
+<h2 id="s2">Discovery and groups</h2>
+<p>Leeuwenhoek recorded bacteria in the 17th century. Eubacteria have peptidoglycan walls (with important exceptions). Archaea lack peptidoglycan and have ether-linked membrane lipids. Mycoplasmas have no wall at all, so penicillin does not act on them. Spheroplasts are cells whose wall has been partly removed.</p>
+<h2 id="s3">Cell structure</h2>
+<p>The cytoplasm holds a nucleoid, 70S ribosomes and often plasmids. Outside the membrane lie the wall and sometimes a capsule; flagella give movement and pili aid attachment or DNA transfer.</p>
+<table><tr><th>Feature</th><th>Gram-positive</th><th>Gram-negative</th></tr><tr><td>Peptidoglycan</td><td>Thick</td><td>Thin</td></tr><tr><td>Outer membrane</td><td>Absent</td><td>Present, with lipopolysaccharide</td></tr><tr><td>Gram stain</td><td>Purple</td><td>Pink</td></tr></table>
+<h2 id="s4">Nutrition</h2>
+<table><tr><th>Type</th><th>Energy</th><th>Carbon</th></tr><tr><td>Photoautotroph</td><td>Light</td><td>CO2</td></tr><tr><td>Photoheterotroph</td><td>Light</td><td>Organic compounds</td></tr><tr><td>Chemoautotroph</td><td>Inorganic chemicals</td><td>CO2</td></tr><tr><td>Chemoheterotroph</td><td>Organic chemicals</td><td>Organic compounds</td></tr></table>
+<h2 id="s5">Reproduction and gene transfer</h2>
+<p>Binary fission is the usual route. Growth of N cells after n generations from N0 is N = N0 × 2^n. Some bacteria form conidia or bud. Endospores are for survival, not multiplication.</p>
+<table><tr><th>Process</th><th>How DNA moves</th><th>Classic work</th></tr><tr><td>Transformation</td><td>Uptake of free DNA</td><td>Griffith, 1928</td></tr><tr><td>Conjugation</td><td>Cell-to-cell contact</td><td>Lederberg and Tatum, 1946</td></tr><tr><td>Transduction</td><td>Carried by a phage</td><td>Zinder and Lederberg, 1952</td></tr></table>
+<div class="calc" data-calc="cfu"></div>
+<h2 id="s6">Growth curve</h2>
+<table><tr><th>Phase</th><th>What happens</th><th>Why it matters</th></tr><tr><td>Lag</td><td>Cells adjust and make enzymes</td><td>Length depends on previous conditions</td></tr><tr><td>Log</td><td>Constant doubling time</td><td>Cells most uniform and often most sensitive to antibiotics</td></tr><tr><td>Stationary</td><td>Division balances death</td><td>Secondary metabolites often appear</td></tr><tr><td>Death</td><td>Viable count falls</td><td>Endospore formers persist</td></tr></table>
+<p>In log phase, generation time g = t / n, and n = (log N − log N0) / log 2.</p>
+<h2 id="s7">Conjugation in detail</h2>
+<p>In Escherichia coli the F plasmid encodes a pilus. An F+ donor transfers one strand to an F− recipient, which becomes F+. When F integrates into the chromosome the cell is Hfr and transfers chromosomal genes in order, so interrupted mating could be used to map them. An F' plasmid carries a piece of chromosome with it.</p>
+<h2 id="s8">Nitrogen and plants</h2>
+<p>Rhizobium enters legume roots through an infection thread and forms nodules where nitrogenase reduces N2; leghaemoglobin keeps free oxygen low. This exchange of fixed nitrogen for sugar underlies pulse rotation in farming.</p>
+<h2 id="s9">Shapes and arrangements</h2>
+<table><tr><th>Shape</th><th>Name</th><th>Arrangement examples</th></tr><tr><td>Sphere</td><td>Coccus</td><td>Diplococci, streptococci, staphylococci</td></tr><tr><td>Rod</td><td>Bacillus</td><td>Single, pairs or chains</td></tr><tr><td>Curved</td><td>Vibrio, spirillum</td><td>Comma or spiral forms</td></tr></table>
+<h2 id="s10">Flagellar arrangements</h2>
+<p>A single polar flagellum is monotrichous, a tuft at one end lophotrichous, tufts at both ends amphitrichous, and flagella all over the surface peritrichous. The bacterial flagellum rotates like a propeller, driven by a proton gradient.</p>
+<h2 id="s11">The Gram stain step by step</h2>
+<ol class="flow"><li>Crystal violet</li><li>Iodine mordant</li><li>Alcohol decolouriser</li><li>Safranin counterstain</li></ol>
+<p>Decolourisation is the critical step. The thick peptidoglycan of Gram-positive cells holds the dye complex, while in Gram-negative cells alcohol disrupts the outer membrane and the complex washes out. Old cultures may give misleading results.</p>
+<h2 id="s12">Endospores</h2>
+<p>Bacillus and Clostridium form one resistant spore within a cell. Its low water content, thick coats and dipicolinic acid with calcium help it survive heat and drying. Germination restores a single growing cell.</p>
+<h2 id="s13">Antibiotic resistance</h2>
+<p>Resistance can arise by mutation or be acquired on plasmids by gene transfer. Mechanisms include destroying the drug, altering the target, pumping the drug out and lowering entry. Using antibiotics only when needed, and at the prescribed course, slows selection.</p>
+<h2 id="s14">Field task</h2>
+<p>In a supervised college laboratory, observe stained root nodule bacteria from a local legume. Do not culture unknown bacteria at home.</p>
+<h2>Exam practice</h2>
+<details><summary>Why are endospores important in sterilisation?</summary><p>Outline: Heat resistance; structure; autoclave conditions chosen to destroy them; use as biological indicators.</p></details>
+<details><summary>Explain the three methods of genetic recombination in bacteria.</summary><p>Outline: Mechanism, experiment and significance of each, including spread of antibiotic resistance.</p></details>
+<h2>Sources to check against</h2><p><a href="https://ranchiuniversity.ac.in/phocadownload/UGNEP2025/NEP_UG_Botany_2025.pdf" target="_blank" rel="noopener">Ranchi University syllabus</a>. Books it lists: Wiley et al., Prescott's Microbiology; Pelczar, Microbiology.</p>
+<p class="lib-source">Faculty review: pending.</p>
+<p class="pager"><a href="s1-viruses.html">← Viruses, viroids and prions</a><a href="semester1.html">All Semester I</a><a href="s1-algae.html">Algae: features and classification →</a></p>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-bottom">
+        <span>© 2026 Tribal Doctor</span>
+        <span>Made with respect for knowledge, communities and biodiversity.</span>
+      </div>
+    </footer>
+
+    <script src="page-transition.js"></script>
+    <script src="chapter.js"></script>
+  </body>
+</html>

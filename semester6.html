@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="ambience.js" defer></script>
+    <script src="guard.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Semester VI — Tribal Doctor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="page-transition.css" />
+    <script>
+      try {
+        var nav = performance.getEntriesByType("navigation")[0];
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches &&
+            (sessionStorage.getItem("td-page-transition") || (nav && nav.type === "back_forward")))
+          document.documentElement.classList.add("pt-arriving");
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="shop.css" />
+    <link rel="stylesheet" href="plants.css" />
+  </head>
+  <body class="lib-page">
+    
+    <header class="navbar" id="navbar">
+      <div class="navbar-inner">
+        <a href="index.html" class="logo" aria-label="Tribal Doctor home"><span class="logo-text">TRIBAL DOCTOR</span></a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="syllabus.html" class="nav-link" data-nav-link><span>Syllabus</span></a>
+          <a href="plants.html" class="nav-link"><span>Explore Plants</span></a>
+          <a href="knowledge.html" class="nav-link"><span>Knowledge</span></a>
+          <a href="communities.html" class="nav-link"><span>Communities</span></a>
+          <a href="login.html" class="nav-link"><span>Log in</span></a>
+        </nav>
+        <div class="nav-actions">
+          <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <nav class="mobile-menu-links" aria-label="Mobile">
+        <a href="syllabus.html">Syllabus</a>
+        <a href="plants.html">Explore Plants</a>
+        <a href="knowledge.html">Knowledge</a>
+        <a href="communities.html">Communities</a>
+        <a href="login.html">Log in</a>
+      </nav>
+    </div>
+
+    <main>
+      <div class="page-head"><p class="eyebrow is-in">Ranchi University · FYUGP Botany</p><h1>Semester VI</h1><p>Papers and units from the official syllabus.</p></div>
+      <article class="container topic">
+<nav class="sem-nav" aria-label="Semesters"><a href="semester1.html">Sem I</a><a href="semester2.html">Sem II</a><a href="semester3.html">Sem III</a><a href="semester4.html">Sem IV</a><a href="semester5.html">Sem V</a><a href="semester6.html" aria-current="page">Sem VI</a><a href="semester7.html">Sem VII</a><a href="semester8.html">Sem VIII</a></nav>
+<p class="lib-note">Papers this semester: ELC 4, MJ 12, MJ 13, MJ 14, MJ 15 · 20 credits. This page lists the Botany papers. Long chapters for this semester are not written yet.</p>
+<h2>MJ 12 · Molecular Biology (4 credits)</h2>
+<h3>1. Nucleic acids</h3><p>Genetic material and key experiments.</p>
+<h3>2. DNA and RNA structure</h3><p>Double helix, denaturation, genome organisation, organelle DNA, nucleosomes, chromatin.</p>
+<h3>3. DNA replication</h3><p>Chemistry, principles, models and enzymes.</p>
+<h3>4. Genetic code</h3><p>Deciphering and features.</p>
+<h3>5. Transcription</h3><p>Central dogma; prokaryotic and eukaryotic transcription; lac and trp operons; gene silencing.</p>
+<h3>6. RNA processing</h3><p>Split genes, splicing, spliceosome, 5' cap and poly-A tail.</p>
+<h3>7. Translation</h3><p>Ribosomes, tRNA charging, initiation, elongation, termination, fidelity, inhibitors, modification.</p>
+<h2>MJ 13 · Plant Biotechnology (4 credits)</h2>
+<h3>1. Plant tissue culture</h3><p>Laboratory, media, totipotency, organogenesis, somatic embryogenesis, protoplast fusion, cryopreservation.</p>
+<h3>2. Recombinant DNA technology</h3><p>Restriction enzymes, mapping, cloning vectors.</p>
+<h3>3. Gene cloning</h3><p>Transformation, selection, PCR cloning, genomic and cDNA libraries, screening.</p>
+<h3>4. Gene transfer</h3><p>Agrobacterium, electroporation, microinjection, particle bombardment, marker genes.</p>
+<h3>5. Applications</h3><p>Bt cotton, herbicide-resistant crops, Golden Rice, bioremediation, edible vaccines, enzymes, biosafety.</p>
+<h2>MJ 14 · Bioinformatics and Computational Biology (4 credits)</h2>
+<h3>Bioinformatics</h3><p>Genomics to proteomics; databases; BLAST, FASTA, CLUSTAL W; phylogenetics; structural bioinformatics, QSAR.</p>
+<h3>Computational biology</h3><p>Data representation, descriptive statistics, hypothesis testing, t-test, chi-square.</p>
+<h2>MJ 15 · Practical IV (4 credits)</h2>
+<h3>Practical work</h3><p>DNA isolation and estimation; tissue culture media and culture; protoplasts; sequence databases, alignment and phylogeny.</p>
+<p class="lib-source">Summarised from the <a href="https://ranchiuniversity.ac.in/phocadownload/UGNEP2025/NEP_UG_Botany_2025.pdf" target="_blank" rel="noopener">official syllabus (PDF)</a>. Check the original for exact wording and lecture hours.</p>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-bottom">
+        <span>© 2026 Tribal Doctor</span>
+        <span>Made with respect for knowledge, communities and biodiversity.</span>
+      </div>
+    </footer>
+
+    <script src="page-transition.js"></script>
+    <script src="chapter.js"></script>
+  </body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="ambience.js" defer></script>
+    <script src="guard.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student — Tribal Doctor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="page-transition.css" />
+    <script>
+      try {
+        var nav = performance.getEntriesByType("navigation")[0];
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches &&
+            (sessionStorage.getItem("td-page-transition") || (nav && nav.type === "back_forward")))
+          document.documentElement.classList.add("pt-arriving");
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="shop.css" />
+    <link rel="stylesheet" href="plants.css" />
+  </head>
+  <body class="lib-page">
+    
+    <header class="navbar" id="navbar">
+      <div class="navbar-inner">
+        <a href="index.html" class="logo" aria-label="Tribal Doctor home"><span class="logo-text">TRIBAL DOCTOR</span></a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="syllabus.html" class="nav-link"><span>Syllabus</span></a>
+          <a href="plants.html" class="nav-link"><span>Explore Plants</span></a>
+          <a href="knowledge.html" class="nav-link"><span>Knowledge</span></a>
+          <a href="communities.html" class="nav-link"><span>Communities</span></a>
+          <a href="login.html" class="nav-link"><span>Log in</span></a>
+        </nav>
+        <div class="nav-actions">
+          <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <nav class="mobile-menu-links" aria-label="Mobile">
+        <a href="syllabus.html">Syllabus</a>
+        <a href="plants.html">Explore Plants</a>
+        <a href="knowledge.html">Knowledge</a>
+        <a href="communities.html">Communities</a>
+        <a href="login.html">Log in</a>
+      </nav>
+    </div>
+
+    <main>
+      <div class="page-head"><p class="eyebrow is-in">Student panel</p><h1>My <em>study.</em></h1><p>Open your semester.</p></div>
+      <div class="container portal">
+        <p class="portal-bar"><span id="who">Checking your login…</span> <button class="btn btn-primary" id="logout" type="button">Log out</button></p>
+        <div data-private="student" hidden>
+        <nav class="sem-nav" aria-label="Semesters"><a href="semester1.html">Sem I</a><a href="semester2.html">Sem II</a><a href="semester3.html">Sem III</a><a href="semester4.html">Sem IV</a><a href="semester5.html">Sem V</a><a href="semester6.html">Sem VI</a><a href="semester7.html">Sem VII</a><a href="semester8.html">Sem VIII</a></nav>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-bottom">
+        <span>© 2026 Tribal Doctor</span>
+        <span>Made with respect for knowledge, communities and biodiversity.</span>
+      </div>
+    </footer>
+
+    <script src="page-transition.js"></script>
+    <script src="chapter.js"></script>
+  </body>
+</html>

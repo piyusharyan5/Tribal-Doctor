@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="ambience.js" defer></script>
+    <script src="guard.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Semester VII — Tribal Doctor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="page-transition.css" />
+    <script>
+      try {
+        var nav = performance.getEntriesByType("navigation")[0];
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches &&
+            (sessionStorage.getItem("td-page-transition") || (nav && nav.type === "back_forward")))
+          document.documentElement.classList.add("pt-arriving");
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="shop.css" />
+    <link rel="stylesheet" href="plants.css" />
+  </head>
+  <body class="lib-page">
+    
+    <header class="navbar" id="navbar">
+      <div class="navbar-inner">
+        <a href="index.html" class="logo" aria-label="Tribal Doctor home"><span class="logo-text">TRIBAL DOCTOR</span></a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="syllabus.html" class="nav-link" data-nav-link><span>Syllabus</span></a>
+          <a href="plants.html" class="nav-link"><span>Explore Plants</span></a>
+          <a href="knowledge.html" class="nav-link"><span>Knowledge</span></a>
+          <a href="communities.html" class="nav-link"><span>Communities</span></a>
+          <a href="login.html" class="nav-link"><span>Log in</span></a>
+        </nav>
+        <div class="nav-actions">
+          <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <nav class="mobile-menu-links" aria-label="Mobile">
+        <a href="syllabus.html">Syllabus</a>
+        <a href="plants.html">Explore Plants</a>
+        <a href="knowledge.html">Knowledge</a>
+        <a href="communities.html">Communities</a>
+        <a href="login.html">Log in</a>
+      </nav>
+    </div>
+
+    <main>
+      <div class="page-head"><p class="eyebrow is-in">Ranchi University · FYUGP Botany</p><h1>Semester VII</h1><p>Papers and units from the official syllabus.</p></div>
+      <article class="container topic">
+<nav class="sem-nav" aria-label="Semesters"><a href="semester1.html">Sem I</a><a href="semester2.html">Sem II</a><a href="semester3.html">Sem III</a><a href="semester4.html">Sem IV</a><a href="semester5.html">Sem V</a><a href="semester6.html">Sem VI</a><a href="semester7.html" aria-current="page">Sem VII</a><a href="semester8.html">Sem VIII</a></nav>
+<p class="lib-note">Papers this semester: ELC 5, MJ 16, MJ 17, MJ 18, plus AMJ 1 (Honours) or RC 1 (Honours with Research). This page lists the Botany papers. Long chapters for this semester are not written yet.</p>
+<h2>MJ 16 · Research Methodology (4 credits)</h2>
+<h3>1. Research concepts</h3><p>Types of research, method and methodology, literature review.</p>
+<h3>2. Laboratory practice</h3><p>Calculations, labels, molarity, normality, dilutions, pipettes, chemical safety.</p>
+<h3>3. Data and documentation</h3><p>Lab records, tables, graphs, scale bars, field photography.</p>
+<h3>4. Biological problems</h3><p>Research areas and model organisms.</p>
+<h3>5. Cell and tissue methods</h3><p>Mounts, fixation, dehydration, sectioning.</p>
+<h3>6. Microtechniques</h3><p>Stains, equipment, fluorochromes, GFP, cytogenetic squashes.</p>
+<h3>7. Scientific writing</h3><p>Units and nomenclature, references, posters, ethics and plagiarism.</p>
+<h2>MJ 17 · Advanced Molecular Biology (4 credits)</h2>
+<h3>1. Molecular cloning</h3><p>Vectors, restriction enzymes, reverse transcriptase, electrophoresis, blotting, RFLP, probes.</p>
+<h3>2. PCR</h3><p>PCR, RT-PCR, real-time PCR.</p>
+<h3>3. Gene expression</h3><p>Operon models, eukaryotic regulation, microarrays.</p>
+<h3>4. DNA sequencing</h3><p>Maxam-Gilbert, Sanger, footprinting.</p>
+<h3>5. Silencing and genome editing</h3><p>RNAi, PTGS, editing principles.</p>
+<h3>6. Applied cytogenetics</h3><p>Banding, FISH, DNA fingerprinting and barcoding, plant health diagnostics.</p>
+<h2>MJ 18 · Practical V (4 credits)</h2>
+<h3>Practical work</h3><p>Plasmid and genomic DNA isolation, electrophoresis, restriction digestion, research methodology exercises.</p>
+<h2>AMJ 1 · Biological Instrumentation (Honours, 4 credits)</h2>
+<h3>1. Imaging</h3><p>Microscopy, flow cytometry, FISH, electron microscopy.</p>
+<h3>2. pH and centrifugation</h3><p>pH meter, centrifuges and rotors, gradients, sonication, freeze drying.</p>
+<h3>3. Spectrophotometry</h3><p>UV-visible, IR, luminometry, densitometry, mass spectrometry.</p>
+<h3>4. Chromatography</h3><p>Column, TLC, paper, affinity, gas, gel filtration, ion exchange, HPLC, electrophoresis.</p>
+<h3>5. Solutions and writing</h3><p>Molar, molal and normal solutions, buffers, safety, writing ethics.</p>
+<h2>RC 1 · Research Planning and Techniques (Honours with Research, in place of AMJ 1)</h2>
+<h3>1. Research basics</h3><p>Problem selection, proposals, experimental design, literature tools, safety, records.</p>
+<h3>2. Scientific writing</h3><p>Manuscripts, synopsis, citation, plagiarism tools, data visualisation, AI in writing.</p>
+<h3>3. Multidisciplinary techniques</h3><p>Algal biotechnology, pathology, cytogenetics, physiology, taxonomy and phytochemistry.</p>
+<h3>4. Scientific conduct</h3><p>Misconduct, authorship, conflicts of interest, data, IP, biosafety.</p>
+<h3>5. Statistics</h3><p>Distributions, sampling, tests, ANOVA, correlation, regression, software.</p>
+<p>A third fourth-year route, with a PG Diploma, takes job-oriented courses in place of the AMJ papers.</p>
+<p class="lib-source">Summarised from the <a href="https://ranchiuniversity.ac.in/phocadownload/UGNEP2025/NEP_UG_Botany_2025.pdf" target="_blank" rel="noopener">official syllabus (PDF)</a>. Check the original for exact wording and lecture hours.</p>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-bottom">
+        <span>© 2026 Tribal Doctor</span>
+        <span>Made with respect for knowledge, communities and biodiversity.</span>
+      </div>
+    </footer>
+
+    <script src="page-transition.js"></script>
+    <script src="chapter.js"></script>
+  </body>
+</html>

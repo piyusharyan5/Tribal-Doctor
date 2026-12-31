@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="ambience.js" defer></script>
+    <script src="guard.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scan Medicine — Tribal Doctor</title>
+    <meta
+      name="description"
+      content="Check your medicines against herbs using a curated, referenced interaction database. Educational only."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="scan-medicine.css" />
+    <link rel="stylesheet" href="page-transition.css" />
+    <link rel="stylesheet" href="back-button.css" />
+    <script src="back-button.js" defer></script>
+
+    <script>
+      document.documentElement.classList.add("js");
+      /* page transition: arriving by link click or Back/Forward, cover the page before first paint */
+      try {
+        var nav = performance.getEntriesByType("navigation")[0];
+        if (
+          !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+          (sessionStorage.getItem("td-page-transition") ||
+            (nav && nav.type === "back_forward"))
+        )
+          document.documentElement.classList.add("pt-arriving");
+      } catch (e) {}
+    </script>
+  </head>
+  <body class="sm-page">
+    <a class="sm-skip" href="#main">Skip to content</a>
+    <header class="navbar" id="navbar" data-component="navbar">
+      <div class="navbar-inner">
+        <a href="index.html" class="logo" aria-label="Tribal Doctor home">
+          <span class="logo-mark">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 28 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M14 2C14 2 6 8 6 16C6 20.4183 9.58172 24 14 24C18.4183 24 22 20.4183 22 16C22 8 14 2 14 2Z"
+                stroke="currentColor"
+                stroke-width="1.3"
+              />
+              <path d="M14 24V14" stroke="currentColor" stroke-width="1.3" />
+            </svg>
+          </span>
+          <span class="logo-text">TRIBAL DOCTOR</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="syllabus.html" class="nav-link" data-nav-link><span>Syllabus</span></a>
+          <a href="plants.html" class="nav-link" data-nav-link
+            ><span>Explore Plants</span></a
+          >
+          <a href="knowledge.html" class="nav-link" data-nav-link
+            ><span>Knowledge</span></a
+          >
+          <a href="communities.html" class="nav-link" data-nav-link
+            ><span>Communities</span></a
+          >
+          <a href="login.html" class="nav-link"><span>Log in</span></a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="identify.html" class="btn"><span>Identify a Plant</span></a>
+          <button
+            class="hamburger"
+            id="hamburger"
+            aria-label="Open menu"
+            aria-expanded="false"
+          >
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu" data-component="mobile-menu">
+      <nav class="mobile-menu-links" aria-label="Mobile">
+        <a href="syllabus.html">Syllabus</a>
+        <a href="plants.html">Explore Plants</a>
+        <a href="knowledge.html">Knowledge</a>
+        <a href="communities.html">Communities</a>
+        <a href="login.html">Log in</a>
+        <a href="identify.html" class="mobile-menu-cta">Identify a Plant</a>
+      </nav>
+      <div class="mobile-menu-footer">
+        <span>Rooted in knowledge.</span>
+        <span>Connected by technology.</span>
+      </div>
+    </div>
+
+    <main class="sm" id="main">
+      <header class="sm-head">
+        <div class="sm-spread">
+          <div class="sm-story">
+            <a href="index.html" class="back-btn" aria-label="Go back">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5M11 18l-6-6 6-6" />
+              </svg>
+            </a>
+            <h1>
+              <span class="sm-line"><span>Modern medicine.</span></span>
+              <span class="sm-line sm-line-em"
+                ><span><em>Ancient wisdom.</em></span></span
+              >
+              <span class="sm-line sm-line-last"
+                ><span>One important conversation.</span></span
+              >
+            </h1>
+            <div class="sm-intro" data-fade>
+              <p>
+                Explore the relationship between modern medicines and
+                traditional herbal knowledge. Understand potential interactions
+                before combining the two.
+              </p>
+              <a class="sm-cta" id="heroCta" href="#scanner"
+                >Explore medicine checker <span aria-hidden="true">→</span></a
+              >
+            </div>
+          </div>
+
+          <figure class="sm-plate">
+            <div class="sm-plate-frame">
+              <img
+                id="heroPhoto"
+                src="https://images.openai.com/static-rsc-4/-Labpi__l9xxOq43BzAO-WBB859vM-Ms6HhQNpNfw-YpzU_hhoPpA5WVFnDPuK1KNNN1_sryMveURj9ori9rqDO-hvBAD7cN2TB8F8wpXiymQRvh4nbdqzyL3T0zEOY3klTSKCiCfx5Z-JZGq8J3GBw9rKczeSRrzAThP629_W4qZyQ3h6rlJGoItnhALdr0?purpose=inline"
+                data-fallback="https://images.openai.com/static-rsc-4/OO_Uc6eveKPgmc-o5A3m6lx0-QP41-j1ffY9YtXiDiEHFY6BWQbR3FZk_Y8L8oe0h9kFgoXJhuIQIZbIomfoaWMhy2cmf4BsgdvDi7NgzsM5KWqjbFQGBRNPveROicVst5iJ8trxX_gVL5HvpLJ6ZplV-knh75Cza7ud1WzhyfJKdmcCz88CbUkFHJCOlGhq?purpose=fullsize"
+                alt="Medicinal herbs, apothecary bottles and medicine packaging in natural light"
+              />
+            </div>
+            <figcaption data-fade>
+              <span>Plate 01</span> <em>Notes from the apothecary table.</em>
+            </figcaption>
+          </figure>
+        </div>
+      </header>
+
+      <div class="sm-body">
+        <p class="sm-privacy">
+          Photos are read on our server with Tesseract. They are not saved and
+          not sent to any other service. Your medicine list stays in this page
+          unless you choose to save it.
+        </p>
+
+        <!-- STEP 1 -->
+        <section class="sm-step" id="scanner" aria-labelledby="addTitle">
+          <h2 id="addTitle"><span class="sm-num">1</span>Add a medicine</h2>
+
+          <div class="sm-add">
+            <div class="sm-photo">
+              <div class="sm-drop" id="dropZone">
+                <img id="preview" class="sm-preview" alt="" hidden />
+                <div class="sm-drop-idle" id="dropIdle">
+                  <p>Photograph a medicine strip, box or prescription.</p>
+                  <div class="sm-btns">
+                    <button
+                      type="button"
+                      class="btn btn-primary"
+                      id="cameraBtn"
+                    >
+                      <span>Take a photo</span>
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-outline"
+                      id="galleryBtn"
+                    >
+                      <span>Upload from gallery</span>
+                    </button>
+                  </div>
+                  <small
+                    >JPG, PNG or WEBP, up to 10 MB. You can also drop an image
+                    here.</small
+                  >
+                </div>
+                <div class="sm-busy" id="busy" hidden>
+                  <span class="sm-spinner" aria-hidden="true"></span>
+                  <span>Reading the text on your photo…</span>
+                </div>
+              </div>
+              <input
+                type="file"
+                id="cameraInput"
+                accept="image/*"
+                capture="environment"
+                hidden
+              />
+              <input
+                type="file"
+                id="galleryInput"
+                accept="image/jpeg,image/png,image/webp"
+                hidden
+              />
+              <div
+                class="sm-notice"
+                id="photoNotice"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></div>
+            </div>
+
+            <div class="sm-search">
+              <label for="searchInput"
+                >Or search by brand or generic name</label
+              >
+              <div class="sm-combo">
+                <input
+                  id="searchInput"
+                  type="text"
+                  autocomplete="off"
+                  role="combobox"
+                  aria-expanded="false"
+                  aria-controls="suggestions"
+                  aria-autocomplete="list"
+                  placeholder="For example: Glycomet or metformin"
+                  maxlength="60"
+                />
+                <ul id="suggestions" role="listbox" hidden></ul>
+              </div>
+              <div
+                class="sm-notice"
+                id="searchNotice"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 2 -->
+        <section class="sm-step" aria-labelledby="listTitle">
+          <h2 id="listTitle">
+            <span class="sm-num">2</span>Confirm your medicines
+          </h2>
+          <p class="sm-hint">
+            Text read from a photo can be wrong. Check each name and strength,
+            fix anything that is off, then confirm.
+          </p>
+          <ul class="sm-list" id="medList"></ul>
+          <p class="sm-empty" id="emptyList">
+            No medicines yet. Add one above.
+          </p>
+          <div class="sm-check-row">
+            <button
+              type="button"
+              class="btn btn-primary"
+              id="checkBtn"
+              disabled
+            >
+              <span>Check herb interactions</span>
+            </button>
+            <span class="sm-check-note" id="checkNote"
+              >Confirm at least one medicine to continue.</span
+            >
+          </div>
+          <div
+            class="sm-notice"
+            id="checkNotice"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></div>
+        </section>
+
+        <!-- STEP 3 -->
+        <section
+          class="sm-step sm-results"
+          id="results"
+          aria-labelledby="resultsTitle"
+          hidden
+          tabindex="-1"
+        >
+          <h2 id="resultsTitle">
+            <span class="sm-num">3</span>Interaction results
+          </h2>
+          <p class="sm-disclaimer" role="note">
+            <strong
+              >Educational only. Not medical advice. Consult your doctor or
+              pharmacist.</strong
+            >
+          </p>
+          <div id="resultsBody"></div>
+          <p class="sm-dataset" id="datasetNote"></p>
+          <div class="sm-btns sm-actions">
+            <button type="button" class="btn btn-primary" id="saveBtn">
+              <span>Save summary</span>
+            </button>
+            <button type="button" class="btn btn-outline" id="shareBtn">
+              <span>Share summary</span>
+            </button>
+          </div>
+          <div
+            class="sm-notice"
+            id="actionNotice"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer" data-component="footer">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-mark">
+              <svg width="20" height="20" viewBox="0 0 28 28" fill="none">
+                <path
+                  d="M14 2C14 2 6 8 6 16C6 20.4183 9.58172 24 14 24C18.4183 24 22 20.4183 22 16C22 8 14 2 14 2Z"
+                  stroke="currentColor"
+                  stroke-width="1.3"
+                />
+                <path d="M14 24V14" stroke="currentColor" stroke-width="1.3" />
+              </svg>
+            </span>
+            <span class="logo-text">TRIBAL DOCTOR</span>
+          </a>
+          <p>Rooted in knowledge. Connected by technology.</p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Explore</h5>
+          <a href="syllabus.html">Syllabus</a>
+          <a href="plants.html">Plants</a>
+          <a href="knowledge.html">Knowledge</a>
+          <a href="communities.html">Communities</a>
+        </div>
+
+        <div class="footer-col">
+          <h5>For business</h5>
+          <a href="businesses.html#bulk">Bulk sourcing</a>
+          <a href="businesses.html#supplier">Become a supplier</a>
+          <a href="businesses.html#traceability">Traceability</a>
+        </div>
+
+        <div class="footer-col">
+          <h5>About</h5>
+          <a href="about.html">Our story</a>
+          <a href="about.html#sustainability">Sustainability</a>
+          <a href="about.html#safety">Safety</a>
+          <a href="about.html#contact">Contact</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Tribal Doctor</span>
+        <span
+          >Made with respect for knowledge, communities and biodiversity.</span
+        >
+      </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+    <script src="scan-medicine.js"></script>
+    <script src="page-transition.js"></script>
+    
+  </body>
+</html>

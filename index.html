@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="ambience.js" defer></script>
+    <script src="guard.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tribal Doctor — Rooted in knowledge. Connected by technology.</title>
+    <meta
+      name="description"
+      content="A study and field-record companion for botany students in Jharkhand: syllabus plants, plant identification and ethnobotany."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="page-transition.css" />
+
+    <script>
+      document.documentElement.classList.add("js");
+      /* page transition: arriving by link click or Back/Forward, cover the page before first paint */
+      try {
+        var nav = performance.getEntriesByType("navigation")[0];
+        if (
+          !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+          (sessionStorage.getItem("td-page-transition") ||
+            (nav && nav.type === "back_forward"))
+        )
+          document.documentElement.classList.add("pt-arriving");
+      } catch (e) {}
+    </script>
+    <!-- <link
+      rel="preload"
+      as="image"
+      href="https://images.openai.com/static-rsc-4/CGyh6lptEU0hE21GaBCSlsBBdx5t-6vWUN4QZis_bVqwU6tfuBptSFlazR0adXsZG0UQ2PXtBk9wmgpmiLz27SfoTAL88G3Fq3FMRDongK8O-IEB8-T5tCBjMomR6JilPo6QK1waXoRtiQfjiFQTbatksUYnB_xnYzdDnjGNXkBLLtsYI0Zo_mK1JDTvEpcx?purpose=fullsize"
+      media="(min-width: 769px)"
+      fetchpriority="high"
+    /> -->
+    <link rel="stylesheet" href="style.css" />
+    <script src="page-transition.js"></script>
+
+    <meta name="theme-color" content="#0F2A21" />
+  </head>
+  <body>
+    <!-- ============ LOADER ============ -->
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader-mark">
+        <svg
+          width="28"
+          height="28"
+          viewBox="0 0 28 28"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M14 2C14 2 6 8 6 16C6 20.4183 9.58172 24 14 24C18.4183 24 22 20.4183 22 16C22 8 14 2 14 2Z"
+            stroke="#F3EBDD"
+            stroke-width="1.2"
+          />
+          <path d="M14 24V14" stroke="#F3EBDD" stroke-width="1.2" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- ============ NAVBAR ============ -->
+    <header class="navbar" id="navbar" data-component="navbar">
+      <div class="navbar-inner">
+        <a href="index.html" class="logo" aria-label="Tribal Doctor home">
+          <span class="logo-mark">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 28 28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M14 2C14 2 6 8 6 16C6 20.4183 9.58172 24 14 24C18.4183 24 22 20.4183 22 16C22 8 14 2 14 2Z"
+                stroke="currentColor"
+                stroke-width="1.3"
+              />
+              <path d="M14 24V14" stroke="currentColor" stroke-width="1.3" />
+            </svg>
+          </span>
+          <span class="logo-text">TRIBAL DOCTOR</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="syllabus.html" class="nav-link" data-nav-link><span>Syllabus</span></a>
+          <a href="plants.html" class="nav-link" data-nav-link
+            ><span>Explore Plants</span></a
+          >
+          <a href="knowledge.html" class="nav-link" data-nav-link
+            ><span>Knowledge</span></a
+          >
+          <a href="communities.html" class="nav-link" data-nav-link
+            ><span>Communities</span></a
+          >
+          <a href="login.html" class="nav-link"><span>Log in</span></a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="identify.html" class="btn"><span>Identify a Plant</span></a>
+          <button
+            class="hamburger"
+            id="hamburger"
+            aria-label="Open menu"
+            aria-expanded="false"
+          >
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ MOBILE MENU ============ -->
+    <div class="mobile-menu" id="mobileMenu" data-component="mobile-menu">
+      <nav class="mobile-menu-links" aria-label="Mobile">
+        <a href="syllabus.html">Syllabus</a>
+        <a href="plants.html">Explore Plants</a>
+        <a href="knowledge.html">Knowledge</a>
+        <a href="communities.html">Communities</a>
+        <a href="login.html">Log in</a>
+        <a href="identify.html" class="mobile-menu-cta">Identify a Plant</a>
+      </nav>
+      <div class="mobile-menu-footer">
+        <span>Rooted in knowledge.</span>
+        <span>Connected by technology.</span>
+      </div>
+    </div>
+
+    <main id="main">
+      <!-- ============ HERO ============ -->
+      <section class="hero" id="hero">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-pre">
+              <p class="eyebrow hero-eyebrow" data-reveal>
+                KNOWLEDGE PASSED THROUGH GENERATIONS
+              </p>
+            </div>
+            <h1 class="hero-heading">
+              <span class="line line-serif"
+                ><span class="line-inner"
+                  >Explore Nature Differently.</span
+                ></span
+              >
+            </h1>
+            <div class="hero-extras">
+              <p class="hero-sub" data-reveal>
+                A study companion for botany students in Jharkhand: learn your syllabus plants, identify what you find, and understand how communities use them.
+              </p>
+              <div class="hero-ctas" data-reveal>
+                <a href="syllabus.html" class="btn btn-primary"><span>Open the syllabus</span></a>
+                <a href="identify.html" class="btn btn-primary">
+                  <span>Identify a Plant</span>
+                </a>
+              </div>
+
+              <div class="hero-stats" data-reveal>
+                <div class="hero-stat">
+                  <span class="hero-stat-num">01</span>
+                  <span>Instant plant ID</span>
+                </div>
+                <div class="hero-stat">
+                  <span class="hero-stat-num">02</span>
+                  <span>Syllabus plants</span> </div>
+                <div class="hero-stat">
+                  <span class="hero-stat-num">03</span>
+                  <span>Ethnobotany</span> </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-tunnel" id="heroTunnel" aria-hidden="true">
+              <div class="tunnel-stage">
+                <div class="tunnel-plane" id="tunnelPlane"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- <div class="hero-scroll-cue" aria-hidden="true">
+          <span></span>
+        </div> -->
+      </section>
+
+      <!-- ============ TRUST STRIP ============ -->
+      <section class="trust-strip" aria-label="What Tribal Doctor stands for">
+        <div class="trust-track">
+          <span>Community connected</span>
+          <span>Botany students</span> <span>Field learning</span>
+          <span>Traditional knowledge</span>
+        </div>
+      </section>
+
+      <!-- ============ WHY TRIBAL DOCTOR ============ -->
+      <section class="why" id="why">
+        <div class="why-inner">
+          <div class="why-media" data-reveal-clip>
+            <img
+              src="https://images.openai.com/static-rsc-4/87suhtjEMJZwQga8h3k2ET7X5mtD8hm2ZzWh78xTaMDBKOXf0DpqdvF3PuAmx9dll10sFohIvKH6HuOiK3IVPedFof-Xx7SnpkP0TE538kIYrIipDeIkly0BjcEFfadSSo_aryDxbiBR2bDDF9vQoMacgh1J8_2bIxEsqscImik?purpose=inline"
+              alt="Hands gathering dried medicinal herbs"
+              width="800"
+              height="1000"
+            />
+          </div>
+          <div class="why-copy">
+            <p class="eyebrow">OUR PURPOSE</p>
+            <h2 class="why-statement" data-split>
+              Wisdom passed down. A legacy worth preserving.
+            </h2>
+            <svg
+              class="why-line"
+              width="120"
+              height="24"
+              viewBox="0 0 120 24"
+              fill="none"
+            >
+              <path
+                d="M2 18C20 4 40 22 60 12C80 2 100 20 118 8"
+                stroke="#E98570"
+                stroke-width="1.4"
+                fill="none"
+              />
+            </svg>
+            <p class="why-text" data-fade>
+              For generations, indigenous communities have preserved valuable
+              knowledge of medicinal plants, forests and traditional wellness
+              practices. Yet much of this wisdom remains undocumented, difficult
+              to discover and at risk of being lost.
+            </p>
+            <p class="why-text" data-fade>
+              Tribal Doctor connects this knowledge with technology, creating
+              opportunities to discover, preserve and share botanical heritage
+              while recognising the communities behind it.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ STORY (sticky photograph + scrolling chapters) ============ -->
+      <section class="story" id="story" data-component="story">
+        <div class="story-pin">
+          <div class="story-track" id="storyTrack">
+            <div class="story-chapter c0">
+              <p class="eyebrow" data-depth="0.1">
+                BEYOND THE LEAF — THE STORY
+              </p>
+              <h2 data-depth="0.05">
+                <span class="story-word"><span>A plant is more</span></span
+                ><br /><span class="story-word"
+                  ><span>than a <em>name</em>.</span></span
+                >
+              </h2>
+              <p class="story-intro" data-depth="0.12">
+                Every plant carries a story — shaped by nature, preserved
+                through knowledge, and connected to people.
+              </p>
+            </div>
+            <div class="story-chapter c1">
+              <p class="story-tag">01 — THE ORIGIN</p>
+              <div class="story-text tx" data-depth="0.07">
+                <h3 class="story-title">Where every story begins.</h3>
+                <p class="story-desc">
+                  Before it enters a textbook, it belongs to the natural world.
+                  Every plant has a habitat, an identity and a place in the
+                  ecosystem.
+                </p>
+              </div>
+              <!-- TODO: replace with photos of ONE medicinal plant: habitat > knowledge > documentation > product -->
+              <figure class="story-photo p1" data-depth="-0.04">
+                <div class="story-mask">
+                  <img
+                    src="https://images.openai.com/static-rsc-4/CGyh6lptEU0hE21GaBCSlsBBdx5t-6vWUN4QZis_bVqwU6tfuBptSFlazR0adXsZG0UQ2PXtBk9wmgpmiLz27SfoTAL88G3Fq3FMRDongK8O-IEB8-T5tCBjMomR6JilPo6QK1waXoRtiQfjiFQTbatksUYnB_xnYzdDnjGNXkBLLtsYI0Zo_mK1JDTvEpcx?purpose=fullsize"
+                    alt="The medicinal plant growing naturally in its forest habitat"
+                    width="800"
+                    height="1000"
+                    fetchpriority="high"
+                    decoding="async"
+                    loading="lazy"
+                    style="object-position: 50% 30%"
+                  />
+                </div>
+              </figure>
+              <p class="story-note n3" data-depth="0.1">
+                <b>SPECIMEN / 001</b>
+              </p>
+              <p class="story-note n1" data-depth="0.16">[BOTANICAL NAME]</p>
+              <p class="story-note n2" data-depth="0.2">[NATURAL HABITAT]</p>
+            </div>
+            <div class="story-chapter c2">
+              <p class="story-tag">02 — THE KNOWLEDGE</p>
+              <div class="story-text tx" data-depth="0.07">
+                <h3 class="story-title">Wisdom that lives on.</h3>
+                <p class="story-desc">
+                  Across generations, communities have learned to recognise and
+                  understand the plants around them. Their knowledge is part of
+                  the plant’s story.
+                </p>
+              </div>
+              <figure class="story-photo p2" data-depth="-0.05">
+                <div class="story-mask">
+                  <img
+                    src="https://images.openai.com/static-rsc-4/Nu5_yQP6DxuKrNi3IuELUwLBLf0lLagOAdhAS1nXZ_vB08hoUK7fDFTdxLXnweUApMrhbXw3NMk7FjY916VlIbJRGURiCV7gAZc1u1oC06l06NGzmZh-ivodbCaykJ8DJ8RD0_mSYtVfVnMtaTVwRtUg4_Z1hYQ52nyHI8HBHpvgzF6cbgepUN_Druw92kOD?purpose=fullsize"
+                    alt="A knowledge holder documenting the same plant"
+                    width="800"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                    style="object-position: 50% 40%"
+                  />
+                </div>
+              </figure>
+              <p class="story-note n1" data-depth="0.1">
+                <b>FIELD OBSERVATION</b>
+              </p>
+              <p class="story-note n2" data-depth="0.16">
+                Traditional knowledge
+              </p>
+              <p class="story-note n3" data-depth="0.2">
+                Community contribution
+              </p>
+            </div>
+            <div class="story-chapter c3">
+              <p class="story-tag">03 — THE CONNECTION</p>
+              <div class="story-text tx" data-depth="0.07">
+                <h3 class="story-title">Tradition meets technology.</h3>
+                <p class="story-desc">
+                  Through identification, careful documentation and consent, traditional knowledge can connect with new
+                  possibilities.
+                </p>
+              </div>
+              <figure class="story-photo p3b" data-depth="-0.02">
+                <div class="story-mask">
+                  <img
+                    src="https://images.openai.com/static-rsc-4/Aowl3RYwA7E6x7xXou8Of51Hl58ILTERrpeUOSIiHr9899Rb7crwDl_9_5pQT8Zyrp-RlIxLXHHXi9aG7xqwEjtADqp_fdLeOg1-ma7HGa72HdTXB_5TcyLjAis4rK_xtsh8_xJA3wT7yPHbNxcYL8hBZzByEMEXu_dVI6cye4H5lghi1vpEOvwmWwqQf2SQ?purpose=fullsize"
+                    alt="The plant being documented"
+                    width="800"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                    style="object-position: 50% 50%"
+                  />
+                </div>
+              </figure>
+              <figure class="story-photo p3a" data-depth="-0.06">
+                <div class="story-mask">
+                  <img
+                    src="https://images.openai.com/static-rsc-4/CGyh6lptEU0hE21GaBCSlsBBdx5t-6vWUN4QZis_bVqwU6tfuBptSFlazR0adXsZG0UQ2PXtBk9wmgpmiLz27SfoTAL88G3Fq3FMRDongK8O-IEB8-T5tCBjMomR6JilPo6QK1waXoRtiQfjiFQTbatksUYnB_xnYzdDnjGNXkBLLtsYI0Zo_mK1JDTvEpcx?purpose=fullsize"
+                    alt="Close-up of the plant’s leaves and detail"
+                    width="800"
+                    height="1000"
+                    loading="lazy"
+                    decoding="async"
+                    style="object-position: 30% 40%"
+                  />
+                </div>
+              </figure>
+              <p class="story-note n1" data-depth="0.14">
+                <b>IDENTIFY / DOCUMENT</b>
+              </p>
+              <p class="story-note n2" data-depth="0.18">
+                <b>CONNECT / DISCOVER</b>
+              </p>
+              <svg
+                class="story-line l1"
+                viewBox="0 0 100 100"
+                aria-hidden="true"
+              >
+                <path d="M5 0 V45 L55 100" pathLength="1" />
+                <circle cx="55" cy="100" r="2.2" />
+              </svg>
+              <svg
+                class="story-line l2"
+                viewBox="0 0 100 100"
+                aria-hidden="true"
+              >
+                <path d="M0 100 L45 30 H100" pathLength="1" />
+                <circle cx="0" cy="100" r="2.2" />
+              </svg>
+            </div>
+            <div class="story-chapter c4">
+              <p class="story-tag">04 — THE IMPACT</p>
+              <div class="story-text tx" data-depth="0.07">
+                <h3 class="story-title">Value moves forward.</h3>
+                <p class="story-desc">
+                  Every field record should recognise the people and knowledge behind
+                  every plant, creating opportunities for a more connected
+                  future.
+                </p>
+              </div>
+              <div class="story-cta" data-depth="0.1">
+                <p class="story-closing">
+                  Rooted in knowledge.<br />Connected by technology.
+                </p>
+                <a href="plants.html" class="btn btn-primary"
+                  ><span>Explore the Plant Library &#8599;</span></a
+                >
+              </div>
+              
+            </div>
+          </div>
+          <div class="story-progress" aria-hidden="true">
+            <span class="story-progress-fill"></span><b class="on">01 Origin</b
+            ><b>02 Knowledge</b><b>03 Connection</b><b>04 Impact</b>
+          </div>
+        </div>
+      </section>
+
+      <section class="identify" id="identify" aria-labelledby="idv-title">
+        <div class="idv-inner">
+          <!-- TOP: HEADLINE + DESCRIPTION -->
+          <div class="idv-copy">
+            <p class="eyebrow idv-eyebrow">AI-powered plant identification</p>
+
+            <h2 class="idv-title" id="idv-title">
+              <span class="idv-line">
+                <span>One photograph.</span>
+              </span>
+              <span class="idv-line idv-em">
+                <span>A world of knowledge.</span>
+              </span>
+            </h2>
+
+            <p class="idv-desc">
+              Identify a plant, then explore its traditional uses and origins.
+            </p>
+          </div>
+
+          <!-- BOTTOM LEFT: BOTANICAL PHOTOGRAPH -->
+          <figure class="idv-media" id="idvMedia">
+            <div class="idv-frame" id="idvFrame">
+              <img
+                class="idv-photo"
+                src="images/Tulsi (2).jpg"
+                alt="Holy basil (Ocimum tenuiflorum) in flower"
+                width="1100"
+                height="1605"
+                loading="lazy"
+                decoding="async"
+                style="object-position: 50% 42%"
+              />
+
+              <div class="idv-scan" aria-hidden="true"></div>
+
+              <span class="idv-corner idv-c-tl" aria-hidden="true"></span>
+              <span class="idv-corner idv-c-tr" aria-hidden="true"></span>
+              <span class="idv-corner idv-c-bl" aria-hidden="true"></span>
+              <span class="idv-corner idv-c-br" aria-hidden="true"></span>
+            </div>
+
+            <figcaption class="idv-label">
+              <span class="idv-label-dot" aria-hidden="true"></span>
+              Specimen 001 / Botanical archive
+            </figcaption>
+          </figure>
+
+          <!-- BOTTOM RIGHT: IDENTIFICATION RESULT + CTA -->
+          <div class="idv-result">
+            <article
+              class="idv-card"
+              id="idvCard"
+              aria-label="Sample AI identification result, shown for illustration"
+            >
+              <header class="idv-card-head">
+                <span class="idv-card-label">
+                  <i class="idv-pulse" aria-hidden="true"></i>
+                  AI identification preview
+                </span>
+
+                <span class="idv-badge">Sample result</span>
+              </header>
+
+              <div class="idv-card-main">
+                <img
+                  class="idv-thumb"
+                  src="images/Tulsi (2).jpg"
+                  alt=""
+                  width="64"
+                  height="64"
+                  loading="lazy"
+                  decoding="async"
+                />
+
+                <div class="idv-names">
+                  <h3>Holy Basil</h3>
+                  <p class="idv-latin">Ocimum tenuiflorum</p>
+                </div>
+
+                <p class="idv-score" aria-label="Confidence 98 percent">
+                  <span class="idv-score-num" id="idvScoreNum">98</span>
+                  <span class="idv-score-unit">%</span>
+                </p>
+              </div>
+
+              <div class="idv-meter">
+                <span class="idv-meter-label"> Identification confidence </span>
+
+                <div class="idv-bar" aria-hidden="true">
+                  <span class="idv-bar-fill" id="idvBarFill"></span>
+                </div>
+              </div>
+
+              <div class="idv-info">
+                <div class="idv-info-block">
+                  <h4>Traditional Uses</h4>
+                  <p>Explore plant knowledge.</p>
+                </div>
+
+                <div class="idv-info-block">
+                  <h4>Plant Origin</h4>
+                  <p>Explore its origins.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- CTA -->
+            <div class="idv-actions">
+              <a
+                href="identify.html"
+                class="btn btn-primary idv-cta"
+                id="identifyButton"
+              >
+                <span>
+                  Explore AI Identification
+                  <span aria-hidden="true">&#8599;</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SYLLABUS ============ -->
+      <section class="passport" id="syllabus">
+        <div class="section-head">
+          <p class="eyebrow">Ranchi University · FYUGP Botany</p>
+          <h2>Study what your paper asks for.</h2>
+          <nav class="sem-nav" aria-label="Semesters"><a href="semester1.html">Sem I</a><a href="semester2.html">Sem II</a><a href="semester3.html">Sem III</a><a href="semester4.html">Sem IV</a><a href="semester5.html">Sem V</a><a href="semester6.html">Sem VI</a><a href="semester7.html">Sem VII</a><a href="semester8.html">Sem VIII</a></nav>
+          <p class="sem-links"><a href="syllabus.html#sec2" class="btn btn-primary"><span>SEC 2 · Minor Forest Produce</span></a>
+          <a href="syllabus.html#mj5" class="btn btn-primary"><span>MJ 5 · Ethnobotany</span></a></p>
+          <p>Draft notes, not yet faculty-checked. An independent site, not an official university page.</p>
+        </div>
+      </section>
+
+      <!-- ============ COMMUNITY — "Knowledge lives beyond books" ============ -->
+      <section
+        class="community"
+        id="community"
+        aria-labelledby="community-title"
+      >
+        <div class="community-inner">
+          <div class="community-copy">
+            <p class="eyebrow community-eyebrow">
+              People · Knowledge · Heritage
+            </p>
+            <h2 id="community-title" class="community-title">
+              <span class="community-line"
+                ><span class="community-line-in">Knowledge</span></span
+              >
+              <span class="community-line"
+                ><span class="community-line-in"
+                  >lives <em>beyond</em></span
+                ></span
+              >
+              <span class="community-line"
+                ><span class="community-line-in">books.</span></span
+              >
+            </h2>
+            <p class="community-text">
+              Generations of botanical knowledge exist within communities,
+              passed down through observation, experience and practice. Tribal
+              Doctor aims to document, preserve and connect this knowledge with
+              the wider world.
+            </p>
+            <a href="communities.html" class="community-link">
+              <span class="community-link-label">Discover the communities</span>
+              <span class="community-link-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <!-- TODO before launch: replace these with documentary photographs that are properly
+               credited and shared with the permission of the people shown, then fill in the credit. -->
+          <div class="community-collage">
+            <figure class="cc-item cc-a" data-cc>
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtJxRD5t9V1wdRBh-biW3s2KMlgrk0bBjWywhcaHb3rA&s=10"
+                alt="Community gathering forest herbs"
+                width="1200"
+                height="1500"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="cc-num" aria-hidden="true">01</span>
+            </figure>
+            <figure class="cc-item cc-b" data-cc>
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvyvXwbQpSSBoKlvV5PcDJIrbLw6ImOCji0Xas1KBJ8IT2Kkz3cebB4yU&s=10"
+                alt="Traditional craft and preparation of herbs"
+                width="900"
+                height="1200"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="cc-num" aria-hidden="true">02</span>
+            </figure>
+            <figure class="cc-item cc-c" data-cc>
+              <img
+                src="https://images.openai.com/static-rsc-4/xf02KT5A3SlLsc0GbcoOu8LFKSqk2CToc8cCwZLebMWM-TRA0V5Ut6IInIfKbA84IF30nS-jPmKAiTRlnBIBGfWbbDeFwypyOMtXOsWxY_LozvrHr9uzfH-GospdikR9b1DvFBi7uR4kU_dg9b-n1Ge0TdKf3EjXU5LL3zEf5FYKIKocWeluO2W-Hbbe6jwN?purpose=fullsize"
+                alt="Hands holding forest produce"
+                width="1200"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="cc-num" aria-hidden="true">03</span>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FINAL CTA — closing editorial page ============ -->
+      <section class="final-cta fin" id="finalCta" aria-labelledby="fin-title">
+        <div class="fin-inner">
+          <div class="fin-meta fin-meta-top">
+            <p class="eyebrow fin-eyebrow">
+              Tribal Doctor — A note on knowledge
+            </p>
+            <p class="fin-meta-r">Closing note</p>
+            <span class="fin-rule" aria-hidden="true"></span>
+          </div>
+
+          <div class="fin-body">
+            <h2 class="fin-title" id="fin-title">
+              <span class="fin-line fin-l1"
+                ><span class="fin-line-in"
+                  >Nature holds <em>stories</em></span
+                ></span
+              >
+              <span class="fin-line fin-l2"
+                ><span class="fin-line-in">we haven’t finished</span></span
+              >
+              <span class="fin-line fin-l3"
+                ><span class="fin-line-in"
+                  ><em class="fin-accent">discovering.</em></span
+                ></span
+              >
+            </h2>
+
+            <figure class="fin-plate" aria-hidden="true">
+              <svg
+                class="fin-plant"
+                viewBox="0 0 100 200"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <!-- stem -->
+                <path
+                  pathLength="1"
+                  d="M52 198C50 160 57 126 51 90C47 62 54 38 52 12"
+                />
+                <!-- leaves, alternating, smaller toward the tip -->
+                <g transform="translate(51 176) rotate(-32)">
+                  <path pathLength="1" d="M0 0C8-9 26-11 40 0C26 11 8 9 0 0Z" />
+                  <path pathLength="1" d="M3 0H34" />
+                </g>
+                <g transform="translate(51 152) scale(-1 1) rotate(-34)">
+                  <path pathLength="1" d="M0 0C8-9 26-11 40 0C26 11 8 9 0 0Z" />
+                  <path pathLength="1" d="M3 0H34" />
+                </g>
+                <g transform="translate(54 126) rotate(-36) scale(.9)">
+                  <path pathLength="1" d="M0 0C8-9 26-11 40 0C26 11 8 9 0 0Z" />
+                  <path pathLength="1" d="M3 0H34" />
+                </g>
+                <g
+                  transform="translate(53 100) scale(-1 1) rotate(-38) scale(.82)"
+                >
+                  <path pathLength="1" d="M0 0C8-9 26-11 40 0C26 11 8 9 0 0Z" />
+                  <path pathLength="1" d="M3 0H34" />
+                </g>
+                <g transform="translate(50 74) rotate(-40) scale(.7)">
+                  <path pathLength="1" d="M0 0C8-9 26-11 40 0C26 11 8 9 0 0Z" />
+                  <path pathLength="1" d="M3 0H34" />
+                </g>
+                <g
+                  transform="translate(52 50) scale(-1 1) rotate(-42) scale(.55)"
+                >
+                  <path pathLength="1" d="M0 0C8-9 26-11 40 0C26 11 8 9 0 0Z" />
+                  <path pathLength="1" d="M3 0H34" />
+                </g>
+                <g transform="translate(52 12) rotate(-90) scale(.45)">
+                  <path pathLength="1" d="M0 0C8-9 26-11 40 0C26 11 8 9 0 0Z" />
+                </g>
+                <!-- fruit in its papery calyx -->
+                <path pathLength="1" d="M55 130C64 130 70 136 71 144" />
+                <circle pathLength="1" cx="71" cy="150" r="6" />
+                <path pathLength="1" d="M52 94C44 94 39 99 38 106" />
+                <circle pathLength="1" cx="38" cy="111" r="5" />
+              </svg>
+              <figcaption class="fin-cap">
+                <span>Fig. 1</span><i>Withania somnifera</i>
+              </figcaption>
+            </figure>
+
+            <div class="fin-copy">
+              <p>
+                Traditional knowledge, botanical research and modern technology
+                — bringing the stories of medicinal plants into a more connected
+                future.
+              </p>
+              <a href="knowledge.html" class="btn btn-primary fin-cta"
+                ><span>Explore the knowledge ↗</span></a
+              >
+            </div>
+          </div>
+
+          <div class="fin-meta fin-meta-bottom">
+            <span class="fin-rule" aria-hidden="true"></span>
+            <p class="fin-sign">
+              Rooted in knowledge. Connected by technology.
+            </p>
+            <p class="fin-meta-r">Jharkhand, India</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer" data-component="footer">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-mark">
+              <svg width="20" height="20" viewBox="0 0 28 28" fill="none">
+                <path
+                  d="M14 2C14 2 6 8 6 16C6 20.4183 9.58172 24 14 24C18.4183 24 22 20.4183 22 16C22 8 14 2 14 2Z"
+                  stroke="currentColor"
+                  stroke-width="1.3"
+                />
+                <path d="M14 24V14" stroke="currentColor" stroke-width="1.3" />
+              </svg>
+            </span>
+            <span class="logo-text">Tribal Doctor</span>
+          </a>
+          <p>Rooted in knowledge. Connected by technology.</p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Explore</h5>
+          <a href="syllabus.html">Syllabus</a>
+          <a href="plants.html">Plants</a>
+          <a href="knowledge.html">Knowledge</a>
+          <a href="communities.html">Communities</a>
+        </div>
+
+        <div class="footer-col">
+          <h5>About</h5>
+          <a href="about.html">Our story</a>
+          <a href="about.html#sustainability">Sustainability</a>
+          <a href="about.html#safety">Safety</a>
+          <a href="about.html#contact">Contact</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Tribal Doctor</span>
+        <span
+          >Made with respect for knowledge, communities and biodiversity.</span
+        ><span
+          ><a href="privacy.html">Privacy</a> ·
+          <a href="terms.html">Terms</a></span
+        >
+      </div>
+    </footer>
+
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

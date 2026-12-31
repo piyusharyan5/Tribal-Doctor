@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="ambience.js" defer></script>
+    <script src="guard.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Semester IV — Tribal Doctor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="page-transition.css" />
+    <script>
+      try {
+        var nav = performance.getEntriesByType("navigation")[0];
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches &&
+            (sessionStorage.getItem("td-page-transition") || (nav && nav.type === "back_forward")))
+          document.documentElement.classList.add("pt-arriving");
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="shop.css" />
+    <link rel="stylesheet" href="plants.css" />
+  </head>
+  <body class="lib-page">
+    
+    <header class="navbar" id="navbar">
+      <div class="navbar-inner">
+        <a href="index.html" class="logo" aria-label="Tribal Doctor home"><span class="logo-text">TRIBAL DOCTOR</span></a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="syllabus.html" class="nav-link" data-nav-link><span>Syllabus</span></a>
+          <a href="plants.html" class="nav-link"><span>Explore Plants</span></a>
+          <a href="knowledge.html" class="nav-link"><span>Knowledge</span></a>
+          <a href="communities.html" class="nav-link"><span>Communities</span></a>
+          <a href="login.html" class="nav-link"><span>Log in</span></a>
+        </nav>
+        <div class="nav-actions">
+          <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <nav class="mobile-menu-links" aria-label="Mobile">
+        <a href="syllabus.html">Syllabus</a>
+        <a href="plants.html">Explore Plants</a>
+        <a href="knowledge.html">Knowledge</a>
+        <a href="communities.html">Communities</a>
+        <a href="login.html">Log in</a>
+      </nav>
+    </div>
+
+    <main>
+      <div class="page-head"><p class="eyebrow is-in">Ranchi University · FYUGP Botany</p><h1>Semester IV</h1><p>Papers and units from the official syllabus.</p></div>
+      <article class="container topic">
+<nav class="sem-nav" aria-label="Semesters"><a href="semester1.html">Sem I</a><a href="semester2.html">Sem II</a><a href="semester3.html">Sem III</a><a href="semester4.html" aria-current="page">Sem IV</a><a href="semester5.html">Sem V</a><a href="semester6.html">Sem VI</a><a href="semester7.html">Sem VII</a><a href="semester8.html">Sem VIII</a></nav>
+<p class="lib-note">Papers this semester: AEC 4, VAC 3, ELC 2, MJ 5, MJ 6, MJ 7 · 20 credits. This page lists the Botany papers. Long chapters for this semester are not written yet.</p>
+<h2>MJ 5 · IKS, Plant Taxonomy and Economic Botany (4 credits)</h2>
+<h3>Indian Knowledge System</h3><p>Plants in ancient Indian texts; indigenous taxonomy; ethnobotany; plants in spirituality; traditional agriculture.</p>
+<p><a href="ethnobotany.html">Read the full chapter: Ethnobotany and indigenous knowledge</a></p>
+<h3>Plant taxonomy</h3><p>Fundamentals and nomenclature; classification and taxonomic evidence; Ranunculaceae, Apocynaceae, Lamiaceae, Malvaceae, Poaceae, Cyperaceae.</p>
+<h3>Economic botany</h3><p>Cereals, pulses, spices, beverages, oils and sugar, timber and fibre plants.</p>
+<h2>MJ 6 · Ecology and Environmental Studies (4 credits)</h2>
+<h3>Ecology</h3><p>Basics; abiotic and biotic factors; population and community ecology; ecosystems.</p>
+<h3>Environment</h3><p>Phytogeography; pollution and climate change; biodiversity and conservation.</p>
+<h2>MJ 7 · Practical II (4 credits)</h2>
+<h3>Practical work</h3><p>Taxonomy and economic plant study; ethnobotanical documentation; ecological field and measurement exercises.</p>
+<p class="lib-source">Summarised from the <a href="https://ranchiuniversity.ac.in/phocadownload/UGNEP2025/NEP_UG_Botany_2025.pdf" target="_blank" rel="noopener">official syllabus (PDF)</a>. Check the original for exact wording and lecture hours.</p>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-bottom">
+        <span>© 2026 Tribal Doctor</span>
+        <span>Made with respect for knowledge, communities and biodiversity.</span>
+      </div>
+    </footer>
+
+    <script src="page-transition.js"></script>
+    <script src="chapter.js"></script>
+  </body>
+</html>

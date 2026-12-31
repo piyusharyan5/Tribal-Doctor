@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="ambience.js" defer></script>
+    <script src="guard.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Semester VIII — Tribal Doctor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="page-transition.css" />
+    <script>
+      try {
+        var nav = performance.getEntriesByType("navigation")[0];
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches &&
+            (sessionStorage.getItem("td-page-transition") || (nav && nav.type === "back_forward")))
+          document.documentElement.classList.add("pt-arriving");
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="shop.css" />
+    <link rel="stylesheet" href="plants.css" />
+  </head>
+  <body class="lib-page">
+    
+    <header class="navbar" id="navbar">
+      <div class="navbar-inner">
+        <a href="index.html" class="logo" aria-label="Tribal Doctor home"><span class="logo-text">TRIBAL DOCTOR</span></a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="syllabus.html" class="nav-link" data-nav-link><span>Syllabus</span></a>
+          <a href="plants.html" class="nav-link"><span>Explore Plants</span></a>
+          <a href="knowledge.html" class="nav-link"><span>Knowledge</span></a>
+          <a href="communities.html" class="nav-link"><span>Communities</span></a>
+          <a href="login.html" class="nav-link"><span>Log in</span></a>
+        </nav>
+        <div class="nav-actions">
+          <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <nav class="mobile-menu-links" aria-label="Mobile">
+        <a href="syllabus.html">Syllabus</a>
+        <a href="plants.html">Explore Plants</a>
+        <a href="knowledge.html">Knowledge</a>
+        <a href="communities.html">Communities</a>
+        <a href="login.html">Log in</a>
+      </nav>
+    </div>
+
+    <main>
+      <div class="page-head"><p class="eyebrow is-in">Ranchi University · FYUGP Botany</p><h1>Semester VIII</h1><p>Papers and units from the official syllabus.</p></div>
+      <article class="container topic">
+<nav class="sem-nav" aria-label="Semesters"><a href="semester1.html">Sem I</a><a href="semester2.html">Sem II</a><a href="semester3.html">Sem III</a><a href="semester4.html">Sem IV</a><a href="semester5.html">Sem V</a><a href="semester6.html">Sem VI</a><a href="semester7.html">Sem VII</a><a href="semester8.html" aria-current="page">Sem VIII</a></nav>
+<p class="lib-note">Papers this semester: ELC 6, MJ 19, MJ 20, plus AMJ 2 and AMJ 3 (Honours) or RC 2 (Honours with Research). This page lists the Botany papers. Long chapters for this semester are not written yet.</p>
+<h2>MJ 19 · Applied Botany (4 credits)</h2>
+<h3>1. Applied phycology</h3><p>Algal genetic engineering, biofertilisers, phycoremediation, carbon sequestration.</p>
+<h3>2. Applied microbiology and pathology</h3><p>Plant-microbe signalling, immunity, rhizosphere, IDM/IPM, biocontrol.</p>
+<h3>3. Morphology to forensic botany</h3><p>Morphological markers, histochemistry, apomixis, forensic botany.</p>
+<h3>4. Applied taxonomy</h3><p>Phytochemistry of medicinal plants; chemical, numerical and molecular taxonomy.</p>
+<h3>5. Applied physiology</h3><p>Cell culture for bioactive compounds, ABC model, hormone signalling, hydroponics, aeroponics.</p>
+<h3>6. Applied ecology</h3><p>Urban ecology, climate-resilient agriculture, modelling, remote sensing and GIS.</p>
+<h2>MJ 20 · Practical VI (4 credits)</h2>
+<h3>Practical work</h3><p>Algal culture, protein estimation, phytochemical tests, chromatography, herbarium, soil and water analysis, tissue culture, hormone bioassays.</p>
+<h2>AMJ 2 · Integrative Botany (Honours, 4 credits)</h2>
+<h3>1. Nanobiotechnology</h3><p>Nanomaterials in agriculture, synthesis, characterisation, regulation.</p>
+<h3>2. Advanced bioinformatics and biostatistics</h3><p>Genome annotation, RNA-seq, proteomics, homology modelling, statistical tests.</p>
+<h3>3. Stress biology</h3><p>Extremophiles, biotic and abiotic stress responses, gene mining, biofuels and bioactives.</p>
+<h2>AMJ 3 · Practical VII (Honours)</h2>
+<h3>Practical work</h3><p>Nanoparticle synthesis, database and phylogeny work, lipid and proline assays, stress effects, LC50, statistics.</p>
+<h2>RC 2 · Dissertation, Internship or Field Work (Honours with Research, 8 credits)</h2>
+<h3>Requirements</h3><p>Project with a 36-day internship, synopsis, record, presentation and viva; at least one paper presented or published.</p>
+<p>A third fourth-year route, with a PG Diploma, takes job-oriented courses in place of the AMJ papers.</p>
+<p class="lib-source">Summarised from the <a href="https://ranchiuniversity.ac.in/phocadownload/UGNEP2025/NEP_UG_Botany_2025.pdf" target="_blank" rel="noopener">official syllabus (PDF)</a>. Check the original for exact wording and lecture hours.</p>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-bottom">
+        <span>© 2026 Tribal Doctor</span>
+        <span>Made with respect for knowledge, communities and biodiversity.</span>
+      </div>
+    </footer>
+
+    <script src="page-transition.js"></script>
+    <script src="chapter.js"></script>
+  </body>
+</html>

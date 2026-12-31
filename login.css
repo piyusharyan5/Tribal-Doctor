@@ -54,3 +54,15 @@
 .login-page.teacher-view main { background: linear-gradient(160deg, #cfdcd3 0%, #e6e4d6 50%, #d5ddd0 100%); }
 .login-page.teacher-view main::after { background: rgba(24, 63, 50, .4); }
 @media (prefers-reduced-motion: reduce) { .role-card { animation: none; } }
+
+/* ---- email first, then Google or GitHub ---- */
+#auth-card, #verify { max-width: 460px; margin: 0 auto; }
+#auth-card h2 { font-size: 32px; text-align: center; }
+#auth-card [data-panel] p { margin: 6px 0 0; text-align: center; opacity: .8; }
+#email-form { display: flex; flex-direction: column; gap: 12px; }
+.auth-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; margin: 0; }
+.auth-links button { padding: 4px; border: 0; background: none; color: var(--forest); font: 600 14px var(--font-sans); text-decoration: underline; cursor: pointer; }
+.auth-or { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 13px; opacity: .7; }
+.auth-or::before, .auth-or::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .35; }
+.auth-providers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.auth-providers .btn { background: rgba(255, 255, 255, .7); border: 1px solid var(--border); }

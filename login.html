@@ -50,7 +50,7 @@
     </div>
 
     <main>
-      <div class="page-head"><p class="eyebrow is-in">Tribal Doctor</p><h1>Welcome <em>in.</em></h1><p>Choose how you use Tribal Doctor, then sign in with Google.</p></div>
+      <div class="page-head"><p class="eyebrow is-in">Tribal Doctor</p><h1>Welcome <em>in.</em></h1><p>Choose how you use Tribal Doctor, then sign up or log in.</p></div>
       <div class="container portal">
         <p class="portal-note" id="login-msg" role="alert"></p>
         <div id="roles">
@@ -58,20 +58,31 @@
             <button type="button" data-view="student" aria-pressed="true">Student</button>
             <button type="button" data-view="teacher" aria-pressed="false">Teacher</button>
           </div>
-          <section class="portal-card role-card" data-panel="student">
-            <p class="role-tag">Student</p>
-            <h2>Learn your plants</h2>
-            <ul><li>Semester-wise study notes</li><li>Plant library and identification</li><li>Your own student panel</li></ul>
-            <button class="btn btn-primary" type="button" data-login="student">Continue with Google as student</button>
-            <small>First time? You will build your profile next.</small>
+          <section class="portal-card" id="auth-card">
+            <div data-panel="student"><h2>Learn your plants</h2><p>Study notes, the plant library and your student panel.</p></div>
+            <div data-panel="teacher" hidden><h2>Guide your class</h2><p>For registered teacher emails only.</p></div>
+            <form id="email-form">
+              <label>Email<input name="email" type="email" required autocomplete="email" maxlength="100" /></label>
+              <label>Password<input name="password" type="password" required minlength="8" maxlength="100" autocomplete="new-password" /></label>
+              <button class="btn btn-primary" type="submit" id="email-submit">Sign up with email</button>
+            </form>
+            <p class="auth-links">
+              <button type="button" id="mode">Already have an account? Log in</button>
+              <button type="button" id="forgot" hidden>Forgot password?</button>
+            </p>
+            <p class="auth-or">or continue with</p>
+            <div class="auth-providers">
+              <button class="btn" type="button" data-provider="google">Google</button>
+              <button class="btn" type="button" data-provider="github">GitHub</button>
+            </div>
           </section>
-          <section class="portal-card role-card role-teacher" data-panel="teacher" hidden>
-            <p class="role-tag">Teacher</p>
-            <h2>Guide your class</h2>
-            <ul><li>See every registered student</li><li>Block or unblock access</li><li>Open all course material</li></ul>
-            <button class="btn" type="button" data-login="teacher">Continue with Google as teacher</button>
-            <small>Only registered teacher emails can enter.</small>
-          </section>
+        </div>
+        <div class="portal-card" id="verify" hidden>
+          <h2>Check your email</h2>
+          <p id="verify-who"></p>
+          <button class="btn btn-primary" type="button" id="verified">I have verified my email</button>
+          <button class="btn" type="button" id="resend">Send the link again</button>
+          <button class="btn" type="button" id="other">Use another account</button>
         </div>
         <form class="portal-card" id="register" hidden novalidate>
           <h2>Build your profile</h2>

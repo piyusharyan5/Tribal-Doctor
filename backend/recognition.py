@@ -65,6 +65,10 @@ def recognize_plant(image_path):
 
     matches = []
 
+    # Unsure about the best guess? Show the other possibilities too.
+    unsure = results[0].get("score", 0) < 0.5
+    minimum = 1 if unsure else 10
+
     for item in results[:5]:
 
         species = item.get("species", {})
@@ -79,8 +83,8 @@ def recognize_plant(image_path):
             2
         )
 
-        # Skip very weak guesses; the page shows each match's confidence
-        if confidence < 10:
+        # Always keep the best guess; the page shows each match's confidence
+        if matches and confidence < minimum:
             continue
 
         # 1) Names from our controlled dataset (best quality)

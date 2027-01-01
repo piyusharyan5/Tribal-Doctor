@@ -155,6 +155,7 @@
   function initHeroAnimations() {
     if (!canAnimate) return () => {};
 
+    if (!$(".hero-eyebrow")) return () => {}; // pages without the home hero
     const inners = $$(".hero-heading .line-inner");
     const eyebrow = $(".hero-eyebrow");
     const sub = $(".hero-sub");
@@ -902,6 +903,60 @@
   document.addEventListener("DOMContentLoaded", () => {
     const wide = window.innerWidth >= 1025 && window.innerHeight >= 700;
     const scrub = 1.1;
+
+    {
+    /* =========================== HERO =========================== */
+    /* The hero pins: photos rise a little, then the centre photo zooms in. */
+    const zoomHero = $(".hero");
+    const hero = zoomHero;
+    if (hero && $(".hero-zoom", hero)) {
+      hero.classList.add("is-zooming");
+      const zoom = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: {
+          trigger: hero,
+          start: "top top",
+          end: wide ? "+=360%" : "+=300%",
+          pin: true,
+          scrub: 0.4,
+          // the navbar's blur is costly to redraw over moving photos
+          onToggle: (self) => document.documentElement.classList.toggle("hero-zooming", self.isActive),
+          anticipatePin: 1,
+          refreshPriority: 1,
+        },
+      });
+      const shade = document.createElement("div");
+      shade.className = "zoom-shade";
+      $(".hero-zoom", hero).append(shade);
+      // decode the photos up front rather than mid-scroll
+      $$(".zoom-layer img", hero).forEach((img) => img.decode().catch(() => {}));
+      // weaker laptops draw two fewer photos
+      if ((navigator.hardwareConcurrency || 8) <= 4) {
+        $$(".zoom-layer", hero).slice(5).forEach((layer) => layer.remove());
+      }
+      const layers = $$(".zoom-layer", hero);
+      // 1. photos move up while the text lifts away
+      zoom
+        .fromTo(layers, { y: () => window.innerHeight * 0.12 }, { y: 0, duration: 0.35 }, 0)
+        .to($(".hero-grid", hero), { autoAlpha: 0, y: -80, duration: 0.3 }, 0.05)
+        .to($(".zoom-shade", hero), { opacity: 0, duration: 0.3 }, 0.15);
+      // 2. zoom through to the centre photo
+      layers.forEach((layer, i) => {
+        // the centre photo is full size and scaled down, so it stays sharp
+        if (i === 0) zoom.fromTo(layer, { scale: 0.25 }, { scale: 1, duration: 0.65 }, 0.35);
+        else zoom.to(layer, { scale: [4, 5, 6, 5, 6, 8, 9][i], duration: 0.65 }, 0.35);
+      });
+      const invite = document.createElement("div");
+      invite.className = "zoom-invite";
+      invite.innerHTML = `
+        <h2>Where Nature Remembers</h2>
+        <p>Explore the plants, practices and traditions rooted in generations of knowledge.</p>`;
+      hero.append(invite);
+      zoom
+        .fromTo(invite, { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.25 }, 0.95)
+        .to({}, { duration: 0.5 }); // pause before the next section
+    }
+    }
 
     /* =========================== HERO =========================== */
     const hero = $(".hero");

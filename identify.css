@@ -1806,20 +1806,31 @@ html::-webkit-scrollbar {
   font-variant-numeric: tabular-nums;
 }
 /* ---------- Live camera ---------- */
-.cam-open {
-  display: block;
-  margin: 16px auto 0;
-  padding: 12px 28px;
-  border: 1px solid var(--forest);
-  border-radius: 999px;
-  background: var(--card);
-  color: var(--forest);
-  font: 700 0.95rem var(--sans);
-  cursor: pointer;
-  position: relative;
-  z-index: 1;
+.drop-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  white-space: nowrap;
 }
-.cam-open:hover { background: var(--forest); color: var(--paper); }
+.drop-or { font-size: 0.8rem; color: var(--muted); }
+.cam-open {
+  position: relative;
+  z-index: 3; /* above the invisible file input that covers the circle */
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.15rem 0;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  color: var(--forest);
+  font: 600 0.88rem var(--sans);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+.cam-open:hover { color: var(--coral-ink); }
+.cam-open svg { width: 17px; height: 17px; }
 
 .cam {
   width: min(720px, 94vw);
@@ -1862,6 +1873,3 @@ html::-webkit-scrollbar {
   background: var(--coral);
 }
 .cam-bar .cam-shot:disabled { opacity: 0.4; cursor: wait; }
-
-.drop-col { min-width: 0; width: 100%; }
-.drop-col #drop { margin-inline: auto; }

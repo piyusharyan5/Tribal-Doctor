@@ -146,7 +146,11 @@ export async function open({ db, user, me, collection, doc, getDoc, getDocs, set
       face.className = "avatar small";
       picture(face, photos[s.id], s.name);
       tr.insertCell().append(face);
-      [s.rollNo, s.name, s.semester || "", s.college || "", s.email, s.blocked ? "Blocked" : "Active"].forEach((v) => (tr.insertCell().textContent = v));
+      [s.rollNo, s.name, s.semester || "", s.college || "", s.email, s.blocked ? "Blocked" : "Active"].forEach((v, n) => {
+        const cell = tr.insertCell();
+        cell.textContent = v;
+        cell.dataset.label = ["Roll number", "Name", "Semester", "College", "Email", "Status"][n];
+      });
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = s.blocked ? "Unblock" : "Block";

@@ -262,7 +262,7 @@ function start() {
     // The "Log in" links become a link to the person's own panel.
     document.querySelectorAll('a[href="login.html"]').forEach((a) => {
       a.href = me.role + ".html";
-      (a.querySelector("span") || a).textContent = "My panel";
+      (a.querySelector("span") || a).textContent = "Profile";
     });
     if ($("#logout")) $("#logout").addEventListener("click", logout);
     if ($("[data-private]")) $("[data-private]").hidden = false;

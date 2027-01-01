@@ -21,15 +21,16 @@ def to_jpeg(image_path):
     return buffer.getvalue()
 
 
-def identify_plant(image_path):
+def identify_plant(image_paths):
     if not PLANTNET_API_KEY:
         raise ValueError("PLANTNET_API_KEY is missing from .env")
 
     response = requests.post(
         PLANTNET_URL,
         params={"api-key": PLANTNET_API_KEY},
-        files={"images": ("plant.jpg", to_jpeg(image_path), "image/jpeg")},
-        data={"organs": "auto"},  # leaf, flower, fruit or bark
+        files=[("images", (f"plant{i}.jpg", to_jpeg(path), "image/jpeg"))
+               for i, path in enumerate(image_paths)],
+        data={"organs": ["auto"] * len(image_paths)},  # leaf, flower, fruit or bark
         timeout=60,
     )
 

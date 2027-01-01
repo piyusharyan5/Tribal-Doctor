@@ -46,34 +46,36 @@ def health():
 # Plain `def` (not `async def`): FastAPI runs it in a worker thread, so the
 # blocking Pl@ntNet / Wikipedia requests don't freeze the whole server.
 @app.post("/identify")
-def identify(file: UploadFile = File(...)):
+def identify(file: list[UploadFile] = File(...)):
 
-    if file.content_type not in ALLOWED_TYPES:
+    if len(file) > 5:
+        raise HTTPException(status_code=400, detail="Please upload at most 5 photos.")
+
+    if any(f.content_type not in ALLOWED_TYPES for f in file):
         raise HTTPException(
             status_code=400,
-            detail="Please upload a JPG, PNG or WEBP image."
+            detail="Please upload JPG, PNG or WEBP images."
         )
 
-    # Save to the OS temp folder, NOT the project folder. Writing files inside
-    # the project makes Live Server (and some reloaders) refresh the page
-    # mid-request, which throws the result away. The random name also means we
-    # never trust the client's filename.
-    tmp = tempfile.NamedTemporaryFile(
-        delete=False, suffix=ALLOWED_TYPES[file.content_type]
-    )
-    file_path = Path(tmp.name)
+    # Save to the OS temp folder, NOT the project folder, so Live Server does
+    # not refresh mid-request. Random names: never trust the client's filename.
+    paths = []
 
     try:
-        with tmp as buffer:
-            shutil.copyfileobj(file.file, buffer)
+        for upload in file:
+            with tempfile.NamedTemporaryFile(
+                delete=False, suffix=ALLOWED_TYPES[upload.content_type]
+            ) as buffer:
+                paths.append(Path(buffer.name))
+                shutil.copyfileobj(upload.file, buffer)
 
-        if file_path.stat().st_size > MAX_BYTES:
-            raise HTTPException(
-                status_code=413,
-                detail="Image is too large. Please keep it under 10 MB."
-            )
+            if paths[-1].stat().st_size > MAX_BYTES:
+                raise HTTPException(
+                    status_code=413,
+                    detail="Image is too large. Please keep it under 10 MB."
+                )
 
-        return recognize_plant(str(file_path))
+        return recognize_plant([str(p) for p in paths])
 
     except HTTPException:
         raise
@@ -97,8 +99,9 @@ def identify(file: UploadFile = File(...)):
         raise HTTPException(status_code=500, detail="Identification failed. Please try again.")
 
     finally:
-        # The image is only needed for this one request.
-        file_path.unlink(missing_ok=True)
+        # The images are only needed for this one request.
+        for path in paths:
+            path.unlink(missing_ok=True)
 
 
 # The website, mounted last so the routes above win.

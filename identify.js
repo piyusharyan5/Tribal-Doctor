@@ -445,7 +445,7 @@ function stopProgress() {
 /* ==========================================================================
    3. Choosing a photo (click, keyboard or drag and drop)
    ========================================================================== */
-fileInput.addEventListener("change", () => handle(fileInput.files[0]));
+fileInput.addEventListener("change", () => handle([...fileInput.files]));
 
 ["dragenter", "dragover"].forEach((type) =>
   drop.addEventListener(type, (event) => {
@@ -461,7 +461,7 @@ fileInput.addEventListener("change", () => handle(fileInput.files[0]));
   })
 );
 
-drop.addEventListener("drop", (event) => handle(event.dataTransfer.files[0]));
+drop.addEventListener("drop", (event) => handle([...event.dataTransfer.files]));
 
 /* stop the browser opening a file that's dropped outside the drop zone */
 ["dragover", "drop"].forEach((type) =>
@@ -532,7 +532,7 @@ camShot.addEventListener("click", () => {
   canvas.toBlob(
     (blob) => {
       camDialog.close();
-      if (blob) handle(new File([blob], "camera.jpg", { type: "image/jpeg" }));
+      if (blob) handle([new File([blob], "camera.jpg", { type: "image/jpeg" })]);
     },
     "image/jpeg",
     0.9
@@ -551,12 +551,12 @@ window.addEventListener("pagehide", () => camDialog.close());
 /* ==========================================================================
    4. The flow: hero → scanning → results
    ========================================================================== */
-async function handle(file) {
-  if (!file || busy) return;
+async function handle(files) {
+  if (!files.length || busy) return;
 
-  if (!ACCEPTED_TYPES.includes(file.type)) {
+  if (files.length > 5 || !files.every((f) => ACCEPTED_TYPES.includes(f.type))) {
     shake(drop);
-    showToast("Please choose a JPG, PNG or WebP photo.");
+    showToast("Please choose up to 5 JPG, PNG or WebP photos.");
     fileInput.value = "";
     return;
   }
@@ -564,7 +564,7 @@ async function handle(file) {
   busy = true;
 
   if (previewUrl) URL.revokeObjectURL(previewUrl);
-  previewUrl = URL.createObjectURL(file);
+  previewUrl = URL.createObjectURL(files[0]);
   preview.src = previewUrl;
 
   /* clear the input so choosing the same photo again still fires "change" */
@@ -578,7 +578,7 @@ async function handle(file) {
 
     let outcome;
     try {
-      const [data] = await Promise.all([identify(file), wait(MIN_SCAN_MS)]);
+      const [data] = await Promise.all([identify(files), wait(MIN_SCAN_MS)]);
       outcome = { data };
     } catch (error) {
       outcome = { error };
@@ -657,14 +657,14 @@ function readDetail(data) {
   return "";
 }
 
-async function identify(file) {
+async function identify(files) {
   if (DEMO) {
     await wait(2600);
     return MOCK;
   }
 
   const formData = new FormData();
-  formData.append("file", file);
+  files.forEach((f) => formData.append("file", f));
 
   /* if the page reloads mid-request (e.g. a live-reload dev server) the answer is lost; flag it */
   try {
@@ -815,6 +815,13 @@ function cardHtml(match, index) {
         <span class="num"><span><b class="pct" data-v="${percent}">0</b><small>%</small></span></span>
       </div>
     </div>
+    ${match.toxic ? `<p role="alert" style="color:#a11;font-weight:700">⚠ Poisonous plant. Do not eat it or use it as medicine.</p>` : ""}
+    ${[
+      ["Hindi", match.hindi_name],
+      ["Also called", (match.other_names || []).join(", ")],
+      ["Family", match.family],
+      ["Genus", match.genus],
+    ].filter(([, v]) => v).map(([k, v]) => `<div><b>${k}:</b> ${esc(v)}</div>`).join("")}
     ${
       percent < 50
         ? `<p class="sci none">Low confidence: treat this as a guess. Never eat or use a plant based on it.</p>`

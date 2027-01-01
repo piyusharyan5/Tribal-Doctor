@@ -14,7 +14,7 @@ from pathlib import Path
 DATASET_PATH = (
     Path(__file__).resolve().parent.parent
     / "data"
-    / "plants.json"
+    / "plants_full.json"
 )
 
 with open(DATASET_PATH, "r", encoding="utf-8") as file:
@@ -51,9 +51,9 @@ def find_plant_in_dataset(scientific_name):
 # Plant recognition
 # ==========================================
 
-def recognize_plant(image_path):
+def recognize_plant(image_paths):
 
-    result = identify_plant(image_path)
+    result = identify_plant(image_paths)
 
     results = result.get("results", [])
 
@@ -120,6 +120,11 @@ def recognize_plant(image_path):
             "scientific_name": scientific_name,
             "english_name": english_name,
             "hindi_name": hindi_name,
+            "toxic": bool(plant_data and plant_data.get("toxic")),
+            "other_names": (plant_data or {}).get("other_english_names", [])
+                           + (plant_data or {}).get("other_hindi_names", []),
+            "family": (species.get("family") or {}).get("scientificNameWithoutAuthor"),
+            "genus": (species.get("genus") or {}).get("scientificNameWithoutAuthor"),
             "confidence": confidence,
             "wikipedia": wikipedia
         })

@@ -7,6 +7,21 @@
     <meta name="description" content="This page drifted away." />
     <script type="module" crossorigin src="lost/assets/main-D4A82ahe.js"></script>
     <link rel="stylesheet" crossorigin href="lost/assets/main-CiOotBZt.css">
+    <script>
+      document.documentElement.classList.add("js");
+      /* page transition: arriving by link click or Back/Forward, cover the page before first paint */
+      try {
+        var nav = performance.getEntriesByType("navigation")[0];
+        if (
+          !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+          (sessionStorage.getItem("td-page-transition") ||
+            (nav && nav.type === "back_forward"))
+        )
+          document.documentElement.classList.add("pt-arriving");
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="page-transition.css" />
+    <script src="page-transition.js"></script>
   </head>
   <body>
     <div id="root"></div>

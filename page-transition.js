@@ -278,7 +278,8 @@
       const loader = document.getElementById("loader");
       if (loader) loader.remove();
 
-      const ready = () => {
+      const show = () => {
+        root.classList.remove("pt-arriving");
         // brief grace for web fonts so the text doesn't re-flow in view
         const fonts = document.fonts && document.fonts.ready;
         Promise.race([fonts, new Promise((r) => setTimeout(r, 250))]).then(
@@ -286,12 +287,22 @@
           enterPage,
         );
       };
+      // guard.js hides <body> (and this screen with it) until the login check
+      // finishes, so keep the <head> cover on and sweep only after that
+      const ready = () => {
+        if (!root.classList.contains("td-locked")) return show();
+        const watch = new MutationObserver(() => {
+          if (root.classList.contains("td-locked")) return;
+          watch.disconnect();
+          show();
+        });
+        watch.observe(root, { attributes: true, attributeFilter: ["class"] });
+      };
       // runs after the other DOMContentLoaded set-up (enterPage waits two frames)
       if (document.readyState === "loading")
         document.addEventListener("DOMContentLoaded", ready, { once: true });
       else ready();
-    }
-    root.classList.remove("pt-arriving");
+    } else root.classList.remove("pt-arriving");
   };
 
   // safe wherever the <script> tag sits, including inside <head>

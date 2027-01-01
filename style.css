@@ -6860,3 +6860,94 @@ html.hero-zooming .navbar * {
   font-size: clamp(1rem, 1.4vw, 1.25rem);
   font-weight: 600;
 }
+
+/* ---- "Where Nature Remembers": centred ---- */
+.zi-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.zi-word > span { display: inline-block; }
+.hero .zoom-invite p { margin: 0 auto; }
+.hero .zoom-invite .zi-word:last-child > span { color: #e98570; font-style: italic; padding-right: 0.08em; }
+
+/* story to identify: one single wave, in the story's green */
+.story::after { display: none; }
+.identify { --wv: #143429; }
+
+/* page colours: each single wave is drawn in the colour of the section above it */
+#syllabus { background: #fbf8f0; --wv: var(--deep-forest); }
+#passport { background: #ebe0c8; --wv: #fbf8f0; }
+.community { background: #f7f2e7; --wv: #ebe0c8; }
+.sustainability { background: #d5ddc4; --wv: #f7f2e7; }
+.final-cta.fin { --wv: #d5ddc4; }
+
+/* study section */
+#syllabus { padding: clamp(90px, 13vh, 140px) var(--gutter) clamp(70px, 11vh, 120px); }
+#syllabus .study { width: 100%; max-width: var(--max-width); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+#syllabus .study-head h2 { font-size: clamp(42px, 5.4vw, 76px); line-height: 1.04; margin: 18px 0 24px; text-wrap: balance; }
+#syllabus .study-head h2 em { color: var(--clay); }
+#syllabus .study-note { font-size: 13px; max-width: 34ch; opacity: .7; }
+#syllabus .study-papers { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+#syllabus .study-papers a { position: relative; isolation: isolate; overflow: hidden; min-height: 340px; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; padding: 28px; border-radius: 180px 180px var(--r-lg) var(--r-lg); background: var(--deep-forest); color: var(--cream); transition: transform .35s, box-shadow .35s; }
+#syllabus .study-papers a + a { background: #3f5a3c; translate: 0 36px; }
+#syllabus .study-papers img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: scale .6s; }
+#syllabus .study-papers a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgba(15, 42, 33, .05) 30%, rgba(15, 42, 33, .93) 78%); }
+#syllabus .study-papers a:hover img, #syllabus .study-papers a:focus-visible img { scale: 1.08; }
+#syllabus .study-papers small { font-size: 12px; letter-spacing: .2em; opacity: .75; }
+#syllabus .study-papers b { font-family: var(--font-serif); font-weight: 500; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.12; }
+#syllabus .study-papers span { padding-top: 14px; border-top: 1px solid rgba(243, 235, 221, .25); font-size: 14px; }
+#syllabus .study-papers a:hover, #syllabus .study-papers a:focus-visible { transform: translateY(-8px); box-shadow: 0 24px 40px rgba(15, 42, 32, .28); }
+#syllabus .study-label { grid-column: 1 / -1; margin: 48px 0 -12px; font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--deep-forest); display: flex; align-items: center; gap: 16px; }
+#syllabus .study-label::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+#syllabus .study-sems { grid-column: 1 / -1; display: flex; gap: 8px; }
+#syllabus .study-sems a { flex: 1 1 0; min-width: 0; height: 34px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid var(--border); border-radius: 100px; background: #f1ead9; color: var(--deep-forest); transition: flex-grow .45s cubic-bezier(.22, 1, .36, 1), background .3s, color .3s; }
+#syllabus .study-sems small { max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; transition: max-width .45s, opacity .3s, margin .45s; }
+#syllabus .study-sems b { font-family: var(--font-serif); font-weight: 400; font-size: 18px; line-height: 1; }
+@media (hover: hover) and (min-width: 701px) {
+  #syllabus .study-sems a:hover, #syllabus .study-sems a:focus-visible { flex-grow: 3.2; }
+  #syllabus .study-sems a:hover small, #syllabus .study-sems a:focus-visible small { max-width: 110px; margin-right: 10px; opacity: 1; }
+}
+#syllabus .study-sems a:hover, #syllabus .study-sems a:focus-visible { background: var(--deep-forest); color: var(--cream); }
+@media (max-width: 900px) { #syllabus .study { grid-template-columns: 1fr; }  }
+@media (max-width: 520px) { #syllabus .study-papers { grid-template-columns: 1fr; } #syllabus .study-papers a { min-height: 300px; } #syllabus .study-papers a + a { translate: none; } }
+
+/* study section fits one screen */
+#syllabus { box-sizing: border-box; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: clamp(84px, 12vh, 120px) var(--gutter) clamp(24px, 5vh, 60px); }
+#syllabus .study { row-gap: clamp(14px, 3.5vh, 36px); }
+#syllabus .study-head h2 { font-size: clamp(34px, min(5.4vw, 9vh), 76px); margin: 1.5vh 0 2vh; }
+#syllabus .study-papers a { min-height: 0; height: clamp(220px, 50vh, 420px); padding: clamp(16px, 2.6vh, 28px); gap: clamp(6px, 1.4vh, 14px); }
+#syllabus .study-papers a + a { translate: 0 2vh; }
+#syllabus .study-label { margin: 1vh 0 0; }
+@media (max-width: 900px) { #syllabus .study { grid-template-columns: minmax(0, 1fr); } #syllabus .study-papers a { height: clamp(200px, 36vh, 360px); } }
+@media (max-width: 700px) {
+  #syllabus .study-papers { grid-template-columns: 1fr 1fr; gap: 10px; }
+  #syllabus .study-papers a { min-height: 0; padding: 14px; border-radius: 90px 90px 18px 18px; }
+  #syllabus .study-papers a + a { translate: none; }
+  #syllabus .study-papers b { font-size: 20px; }
+  #syllabus .study-sems { gap: 4px; }
+}
+
+/* content update: medicine check */
+.scx .scx-title { font-size: clamp(30px, min(4vw, 6.4vh), 60px); line-height: 1.08; }
+.scx-camtop small { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+.scx-refs { font-size: 11px; font-weight: 700; border-top: 1px solid var(--border); padding-top: 8px; }
+
+/* content update: study section */
+#syllabus .study-head h2 { font-size: clamp(32px, min(4.6vw, 7.6vh), 66px); }
+#syllabus .study-desc { max-width: 38ch; margin: 0 0 1.6vh; font-size: 15px; line-height: 1.6; }
+#syllabus .study-note { max-width: 44ch; font-size: 12px; }
+#syllabus .study-sems a { height: 38px; border-color: rgba(15, 42, 33, .28); }
+
+/* content update: knowledge passport */
+#passport h2 em { color: var(--moss); }
+#passport .pp-lead { max-width: 52ch; margin: 18px auto 0 0; }
+#passport .pp-num { font-size: 1.9em; line-height: 1; }
+#passport .pp-step { grid-template-columns: 68px 1fr; padding-block: clamp(22px, 3.6vh, 38px); }
+#passport .pp-pledge { max-width: 30em; margin: clamp(48px, 9vh, 96px) auto 0; padding: 32px var(--gutter) 0; border-top: 1px solid rgba(15, 42, 33, .25); text-align: center; font-family: var(--font-serif); font-size: clamp(22px, 2.4vw, 32px); line-height: 1.35; color: var(--deep-forest); }
+@media (max-width: 560px) { #passport .pp-step { grid-template-columns: 44px 1fr; } }
+
+@media (max-width: 700px) {
+  #syllabus { padding-top: 76px; padding-bottom: 16px; }
+  #syllabus .study { row-gap: 12px; }
+  #syllabus .study-head h2 { font-size: 30px; margin: 8px 0; }
+  #syllabus .study-desc { font-size: 13px; line-height: 1.5; margin-bottom: 6px; }
+  #syllabus .study-note { font-size: 11px; line-height: 1.45; margin: 0; }
+  #syllabus .study-papers a { height: clamp(170px, 27vh, 300px); }
+}

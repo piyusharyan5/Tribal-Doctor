@@ -1,5 +1,5 @@
 /* ============================================================
-   TRIBAL DOCTOR — PRODUCT PAGE
+   TRIBAL DOCTOR, PRODUCT PAGE
    ============================================================ */
 
 (function () {
@@ -24,7 +24,7 @@
 
   function renderProduct() {
     breadcrumbName.textContent = product.name;
-    document.title = product.name + " — Tribal Doctor";
+    document.title = product.name + ", Tribal Doctor";
 
     root.innerHTML = `
       <div class="product-detail">

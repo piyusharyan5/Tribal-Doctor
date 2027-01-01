@@ -1,5 +1,5 @@
 /* ============================================================
-   TRIBAL DOCTOR — CHECKOUT PAGE
+   TRIBAL DOCTOR, CHECKOUT PAGE
    ============================================================ */
 
 const ORDER_KEY = "tribalDoctorOrder";

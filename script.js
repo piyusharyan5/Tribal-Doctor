@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TRIBAL DOCTOR — SCRIPT
+   TRIBAL DOCTOR, SCRIPT
    Organized init functions, each responsible for one part of the experience.
    ========================================================================== */
 
@@ -621,7 +621,7 @@
   });
 })();
 /* ==========================================================================
-   TRIBAL DOCTOR — PREMIUM MOTION (v3)
+   TRIBAL DOCTOR, PREMIUM MOTION (v3)
    Loaded after script.js.
    - Slow, readable pacing: sections hold on screen while their content reveals
    - Sticky story with chapter-by-chapter photo wipes
@@ -1645,7 +1645,7 @@
 })();
 
 /* ==========================================================================
-   PERFORMANCE — pause looping animations in sections that are off-screen
+   PERFORMANCE, pause looping animations in sections that are off-screen
    (style.css pauses everything inside an .is-offscreen section).
    ========================================================================== */
 (function () {

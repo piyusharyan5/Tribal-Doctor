@@ -20,8 +20,8 @@ MAX_BYTES = 10 * 1024 * 1024  # 10 MB
 
 
 app = FastAPI(
-    title="Van Vaidya AI",
-    description="Plant recognition API for Van Vaidya",
+    title="Tribal Doctor",
+    description="Plant recognition API for Tribal Doctor",
     version="1.0.0"
 )
 
@@ -40,7 +40,7 @@ app.include_router(medicine_router)
 
 @app.get("/health")
 def health():
-    return {"message": "Van Vaidya AI is running"}
+    return {"message": "Tribal Doctor is running"}
 
 
 # Plain `def` (not `async def`): FastAPI runs it in a worker thread, so the

@@ -1,9 +1,9 @@
 "use strict";
 
 /* ==========================================================================
-   Tribal Doctor — identify.js
+   Tribal Doctor, identify.js
 
-   BACKEND CONTRACT (unchanged from the original script — do not edit)
+   BACKEND CONTRACT (unchanged from the original script, do not edit)
    -----------------------------------------------------------------
    POST  <API_URL>          multipart/form-data, ONE field named "file"
    OK    { success: true, matches: [{ english_name, scientific_name,
@@ -19,9 +19,9 @@
    - "wikipedia" is OPTIONAL. If the backend sends it
      ({ english: {title, description, extract, url}, hindi: {...} })
      the English / Hindi notes appear as text in the card. Either way, the
-     "Explore this plant" button always links out to Wikipedia — the
+     "Explore this plant" button always links out to Wikipedia, the
      backend's url when there is one, otherwise a Wikipedia search built
-     client-side from the plant's name — so it works even when the backend
+     client-side from the plant's name, so it works even when the backend
      sends no wikipedia field.
 
    Everything else in this file (navbar, mobile menu, magnetic buttons,
@@ -83,7 +83,7 @@ const setState = (state) => {
 };
 
 /* ==========================================================================
-   0. Navbar — shared chrome with the landing page (same class names as
+   0. Navbar, shared chrome with the landing page (same class names as
       script.js/style.css: "scrolled" + "nav-hidden" on the navbar, "open" on
       the mobile menu, "menu-open" on the body).
    ========================================================================== */
@@ -144,7 +144,7 @@ if (navbar) {
 }
 
 /* ==========================================================================
-   1. Motion (GSAP) — optional. Nothing below is needed for identification.
+   1. Motion (GSAP), optional. Nothing below is needed for identification.
    ========================================================================== */
 function introSequence() {
   /* split each headline line into masked words for the reveal */
@@ -641,7 +641,7 @@ async function reset() {
 }
 
 /* ==========================================================================
-   5. Talking to the backend — same request and same checks as before
+   5. Talking to the backend, same request and same checks as before
    ========================================================================== */
 function readDetail(data) {
   if (!data || !data.detail) return "";
@@ -954,7 +954,7 @@ resultsEl.addEventListener("click", (event) => {
 });
 
 /* ==========================================================================
-   7. Demo data — only used when the page is opened with ?demo
+   7. Demo data, only used when the page is opened with ?demo
    ========================================================================== */
 const MOCK = {
   success: true,

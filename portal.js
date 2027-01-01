@@ -46,7 +46,7 @@
 
   function showPassword(r) {
     const box = $("#temp");
-    box.textContent = `Temporary password for ${r.username}: ${r.password} — give it to the student now. It is not shown again.`;
+    box.textContent = `Temporary password for ${r.username}: ${r.password}, give it to the student now. It is not shown again.`;
     box.hidden = false;
   }
 

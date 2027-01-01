@@ -35,25 +35,6 @@
   } catch (e) {}
   style.textContent += "html.td-no-leaves .td-leaf{display:none}";
 
-  // ---- leaves ----
-  var colours = ["#4f7a52", "#7d9a4e", "#c08a3e", "#a8553a"];
-  var count = innerWidth < 700 ? 8 : 16;
-  for (var i = 0; i < count; i++) {
-    var leaf = document.createElement("span");
-    var time = 11 + Math.random() * 12;
-    leaf.className = "td-leaf";
-    leaf.setAttribute("aria-hidden", "true");
-    leaf.style.left = Math.random() * 96 + "vw";
-    leaf.style.width = 14 + Math.random() * 14 + "px";
-    leaf.style.animationDuration = time + "s";
-    leaf.style.animationDelay = -Math.random() * time + "s";
-    leaf.innerHTML =
-      '<svg viewBox="0 0 24 24"><path fill="' + colours[i % colours.length] +
-      '" d="M3 21C3 10 10 3 21 3c0 11-7 18-18 18z"/><path stroke="#f3ebdd" stroke-width="1" d="M4 20 17 7"/></svg>';
-    leaf.firstChild.style.animationDuration = 2 + Math.random() * 3 + "s";
-    document.body.appendChild(leaf);
-  }
-
   // ---- sound: your own file, looped ----
   var sound = new Audio("assets/ambience.mp3");
   sound.loop = true;

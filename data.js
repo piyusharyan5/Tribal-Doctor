@@ -1,10 +1,10 @@
 /* ============================================================
-   TRIBAL DOCTOR — PRODUCT DATA
+   TRIBAL DOCTOR, PRODUCT DATA
    Single source of truth for all shop pages.
 
    The first 9 products are the original, fully written entries.
    Products marked  placeholder: true  were added from plants.json:
-   their price, origin and image are PLACEHOLDERS — replace them with
+   their price, origin and image are PLACEHOLDERS, replace them with
    real values (and delete the placeholder flag) as each product is
    sourced and photographed.
    ============================================================ */

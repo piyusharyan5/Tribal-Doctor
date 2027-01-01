@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TRIBAL DOCTOR — SHOP PAGE
+   TRIBAL DOCTOR, SHOP PAGE
    Filtering / sorting / card markup are unchanged. Motion is ported from the
    home page: the same navbar behaviour, mobile menu, cursor dot, eyebrow rules,
    scroll progress bar, and the "Forest to community" marketplace-preview reveal

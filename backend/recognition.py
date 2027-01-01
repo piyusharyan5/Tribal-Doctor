@@ -100,6 +100,12 @@ def recognize_plant(image_paths):
         # 2) Wikipedia information
         wikipedia = get_wikipedia_info(scientific_name)
 
+        # Wikipedia unavailable? Use the summary saved by add_details.py
+        saved = (plant_data or {}).get("details")
+        if saved and not wikipedia.get("english"):
+            wikipedia = {**wikipedia, "english": {
+                "extract": saved["summary"], "url": saved["source"]}}
+
         # 3) Hindi name missing? The Hindi Wikipedia article title is
         #    usually the plant's Hindi name (only accept Devanagari text).
         if not hindi_name:

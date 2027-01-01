@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TRIBAL DOCTOR — PAGE TRANSITION (behaviour)
+   TRIBAL DOCTOR, PAGE TRANSITION (behaviour)
    Internal link click: a forest-green screen with a small leaf sweeps in from
    the left. On the next page it carries on to the right and reveals it.
    Coming back (Back button), the same sweep plays in reverse: in from the

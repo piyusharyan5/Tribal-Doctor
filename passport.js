@@ -26,7 +26,7 @@
   function renderPassportData() {
     const d = passportData,
       k = d.knowledge;
-    document.title = `${d.id} — Knowledge Passport · Tribal Doctor`;
+    document.title = `${d.id}, Knowledge Passport · Tribal Doctor`;
     const region = d.region || "";
     const mrz =
       (d.id + "<<" + (d.plant.commonName || "") + "<<" + ((d.region || "").split(",")[0] || "UNRECORDED") + "<<" + (d.year || ""))

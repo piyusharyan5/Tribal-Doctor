@@ -7,6 +7,50 @@ const FIELDS = {
 };
 const ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 
+// ---- motion (GSAP) ----
+const still = () => !window.gsap || matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Wait until the page-swap screen has cleared, so the intro is not played behind it.
+const screenClear = () => new Promise((done) => {
+  const started = Date.now();
+  const check = () => {
+    const busy = document.documentElement.classList.contains("pt-arriving") ||
+      document.querySelector(".page-transition.is-active, .page-transition.is-revealing");
+    if (busy && Date.now() - started < 3000) requestAnimationFrame(check);
+    else done();
+  };
+  check();
+});
+
+function intro() {
+  const box = $("#panel [data-private]");
+  box.classList.add("is-ready");
+  if (still()) return;
+  const title = $("#greeting");
+  const text = title.textContent;
+  title.setAttribute("aria-label", text);
+  title.replaceChildren(...text.split(" ").flatMap((word, i) => {
+    const mask = document.createElement("span");
+    mask.className = "word";
+    mask.setAttribute("aria-hidden", "true");
+    mask.append(Object.assign(document.createElement("i"), { textContent: word }));
+    return i ? [" ", mask] : [mask];
+  }));
+  gsap.timeline({ defaults: { ease: "power4.out", duration: 0.9 } })
+    .from(".masthead .avatar", { clipPath: "inset(100% 0 0 0)" }, 0)
+    .from("#greeting .word i", { yPercent: 110, stagger: 0.07 }, 0.1)
+    .from(".masthead .rule", { scaleX: 0, ease: "power3.inOut" }, 0.2)
+    .from(".who-text p, .head-actions", { opacity: 0, y: 10, stagger: 0.06 }, 0.3)
+    .from("[data-in]", { opacity: 0, y: 28, stagger: 0.12, clearProps: "all" }, 0.4)
+    .from(".sem-grid a > *", { yPercent: 40, opacity: 0, stagger: 0.025, clearProps: "all" }, 0.6);
+}
+
+function count(element, to) {
+  if (still()) return (element.textContent = to);
+  const n = { v: 0 };
+  gsap.to(n, { v: to, duration: 1.1, ease: "power2.out", onUpdate: () => (element.textContent = Math.round(n.v)) });
+}
+
 export async function open({ db, user, me, collection, doc, getDoc, getDocs, setDoc, updateDoc }) {
   const teacher = me.role === "teacher";
   const form = $("#editor");
@@ -59,6 +103,8 @@ export async function open({ db, user, me, collection, doc, getDoc, getDocs, set
     if ($("#continue") && p.semester) {
       $("#continue").href = "semester" + p.semester + ".html";
       $("#continue strong").textContent = "Semester " + ROMAN[p.semester];
+      document.querySelectorAll(".sem-grid a").forEach((a) =>
+        a.toggleAttribute("aria-current", a.getAttribute("href") === "semester" + p.semester + ".html"));
     }
   }
 
@@ -142,6 +188,7 @@ export async function open({ db, user, me, collection, doc, getDoc, getDocs, set
     $("#count").textContent = students.length ? found.length + " of " + students.length + " shown" : "No students have signed up yet.";
     $("#list").replaceChildren(...found.map((s) => {
       const tr = document.createElement("tr");
+      tr.toggleAttribute("data-blocked", !!s.blocked);
       const face = document.createElement("span");
       face.className = "avatar small";
       picture(face, photos[s.id], s.name);
@@ -178,13 +225,16 @@ export async function open({ db, user, me, collection, doc, getDoc, getDocs, set
       photos = {}; // the list still works without pictures
     }
     const blocked = students.filter((s) => s.blocked).length;
-    $("#total").textContent = students.length;
-    $("#active").textContent = students.length - blocked;
-    $("#blocked").textContent = blocked;
+    await screenClear();
+    count($("#total"), students.length);
+    count($("#active"), students.length - blocked);
+    count($("#blocked"), blocked);
     list();
   }
 
   show();
+  await screenClear();
+  intro();
   if (teacher) {
     $("#search").oninput = list;
     await load();

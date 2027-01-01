@@ -55,11 +55,17 @@
     <main>
       <div class="container portal" id="panel" data-accent="forest">
         <div data-private="student" hidden>
-        <section class="hero">
+        <header class="masthead">
           <span class="avatar" id="avatar"></span>
-          <div class="hero-text"><h1 id="greeting">Welcome</h1><p id="details"></p><p id="bio"></p></div>
-          <div class="hero-actions"><button type="button" id="edit">Edit profile</button><button type="button" id="logout">Log out</button></div>
-        </section>
+          <div class="who-text">
+            <p class="role">Student panel</p>
+            <h1 id="greeting">Welcome</h1>
+            <p id="details"></p>
+            <p id="bio"></p>
+          </div>
+          <div class="head-actions"><button type="button" id="edit">Edit profile</button><button type="button" id="logout">Log out</button></div>
+          <i class="rule" aria-hidden="true"></i>
+        </header>
         <p class="portal-note" id="panel-msg" role="status"></p>
         <form class="portal-card" id="editor" hidden novalidate>
             <h2>Edit profile</h2>
@@ -75,13 +81,26 @@
             <button class="btn btn-primary" type="submit">Save changes</button>
             <button class="btn" type="button" id="close">Cancel</button>
         </form>
-        <div class="tiles">
-          <a class="tile" id="continue" href="syllabus.html"><span>Continue studying</span><strong>Syllabus</strong></a>
-          <a class="tile" href="plants.html"><span>Browse</span><strong>Plant library</strong></a>
-          <a class="tile" href="scan-medicine.html"><span>Try it</span><strong>Scan medicine</strong></a>
+        <div class="study" data-in>
+          <a class="resume" id="continue" href="syllabus.html"><span>Continue studying</span><strong>Syllabus</strong><em aria-hidden="true">&rarr;</em></a>
+          <div class="links">
+            <a href="plants.html"><span>Browse</span><strong>Plant library</strong><em aria-hidden="true">&rarr;</em></a>
+            <a href="scan-medicine.html"><span>Try it</span><strong>Scan medicine</strong><em aria-hidden="true">&rarr;</em></a>
+          </div>
         </div>
-        <h2>My semesters</h2>
-        <nav class="sem-grid" aria-label="Semesters"><a href="semester1.html">Semester I</a><a href="semester2.html">Semester II</a><a href="semester3.html">Semester III</a><a href="semester4.html">Semester IV</a><a href="semester5.html">Semester V</a><a href="semester6.html">Semester VI</a><a href="semester7.html">Semester VII</a><a href="semester8.html">Semester VIII</a></nav>
+        <section class="block" data-in>
+          <h2>My semesters</h2>
+          <nav class="sem-grid" aria-label="Semesters">
+            <a href="semester1.html"><b>I</b><span>Semester 1</span></a>
+            <a href="semester2.html"><b>II</b><span>Semester 2</span></a>
+            <a href="semester3.html"><b>III</b><span>Semester 3</span></a>
+            <a href="semester4.html"><b>IV</b><span>Semester 4</span></a>
+            <a href="semester5.html"><b>V</b><span>Semester 5</span></a>
+            <a href="semester6.html"><b>VI</b><span>Semester 6</span></a>
+            <a href="semester7.html"><b>VII</b><span>Semester 7</span></a>
+            <a href="semester8.html"><b>VIII</b><span>Semester 8</span></a>
+          </nav>
+        </section>
         </div>
         <p class="portal-bar" id="who"></p>
       </div>
@@ -94,6 +113,7 @@
       </div>
     </footer>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="page-transition.js"></script>
     <script src="chapter.js"></script>
   </body>

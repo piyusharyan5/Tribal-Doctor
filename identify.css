@@ -1805,3 +1805,63 @@ html::-webkit-scrollbar {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
+/* ---------- Live camera ---------- */
+.cam-open {
+  display: block;
+  margin: 16px auto 0;
+  padding: 12px 28px;
+  border: 1px solid var(--forest);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--forest);
+  font: 700 0.95rem var(--sans);
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+}
+.cam-open:hover { background: var(--forest); color: var(--paper); }
+
+.cam {
+  width: min(720px, 94vw);
+  max-height: 92dvh;
+  margin: auto;
+  padding: 14px;
+  border: 0;
+  border-radius: var(--r-lg);
+  background: var(--deep-forest);
+  color: var(--paper);
+  text-align: center;
+}
+.cam::backdrop { background: rgba(0, 0, 0, 0.75); }
+.cam video {
+  display: block;
+  width: 100%;
+  max-height: 65dvh;
+  min-height: 220px;
+  object-fit: contain;
+  border-radius: 18px;
+  background: #000;
+}
+.cam-hint { margin: 10px 0; font-size: 0.9rem; }
+.cam-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.cam-bar button {
+  justify-self: center;
+  padding: 10px 18px;
+  border: 1px solid var(--paper);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--paper);
+  font: 700 0.9rem var(--sans);
+  cursor: pointer;
+}
+.cam-bar .cam-shot {
+  width: 66px;
+  height: 66px;
+  padding: 0;
+  border: 4px solid var(--paper);
+  background: var(--coral);
+}
+.cam-bar .cam-shot:disabled { opacity: 0.4; cursor: wait; }
+
+.drop-col { min-width: 0; width: 100%; }
+.drop-col #drop { margin-inline: auto; }

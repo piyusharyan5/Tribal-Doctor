@@ -470,6 +470,84 @@ drop.addEventListener("drop", (event) => handle(event.dataTransfer.files[0]));
 
 againButton.addEventListener("click", reset);
 
+/* ---------- Live camera ---------- */
+const camDialog = $("#camDialog");
+const camVideo = $("#camVideo");
+const camShot = $("#camShot");
+let camStream = null;
+let camFacing = "environment"; // back camera on phones
+let camRequest = 0; // ignores a camera that answers after it was closed
+
+function stopCamera() {
+  camRequest += 1;
+  if (camStream) camStream.getTracks().forEach((track) => track.stop());
+  camStream = null;
+  camVideo.srcObject = null;
+  camShot.disabled = true;
+}
+
+async function startCamera() {
+  stopCamera();
+  const request = camRequest;
+
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: camFacing, width: { ideal: 1920 }, height: { ideal: 1080 } },
+      audio: false,
+    });
+    if (request !== camRequest || !camDialog.open) {
+      stream.getTracks().forEach((track) => track.stop());
+      return;
+    }
+    camStream = stream;
+    camVideo.srcObject = stream;
+  } catch (error) {
+    if (request !== camRequest) return;
+    camDialog.close();
+    showToast(
+      error.name === "NotAllowedError"
+        ? "Camera access is blocked. Allow it in your browser's site settings, or choose a photo instead."
+        : "Could not open the camera. Choose a photo instead."
+    );
+  }
+}
+
+$("#camOpen").addEventListener("click", () => {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    showToast("This browser can't open the camera here. Choose a photo instead.");
+    return;
+  }
+  camDialog.showModal();
+  startCamera();
+});
+
+camVideo.addEventListener("loadeddata", () => (camShot.disabled = false));
+
+camShot.addEventListener("click", () => {
+  const canvas = document.createElement("canvas");
+  canvas.width = camVideo.videoWidth;
+  canvas.height = camVideo.videoHeight;
+  canvas.getContext("2d").drawImage(camVideo, 0, 0);
+  camShot.disabled = true;
+  canvas.toBlob(
+    (blob) => {
+      camDialog.close();
+      if (blob) handle(new File([blob], "camera.jpg", { type: "image/jpeg" }));
+    },
+    "image/jpeg",
+    0.9
+  );
+});
+
+$("#camFlip").addEventListener("click", () => {
+  camFacing = camFacing === "environment" ? "user" : "environment";
+  startCamera();
+});
+
+$("#camClose").addEventListener("click", () => camDialog.close());
+camDialog.addEventListener("close", stopCamera); // also covers the Escape key
+window.addEventListener("pagehide", () => camDialog.close());
+
 /* ==========================================================================
    4. The flow: hero → scanning → results
    ========================================================================== */

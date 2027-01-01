@@ -190,6 +190,7 @@
           </ul>
         </div>
 
+        <div class="drop-col">
         <label id="drop">
           <input
             type="file"
@@ -216,6 +217,19 @@
             ><span>Choose photo</span></span
           >
         </label>
+
+        <button class="cam-open" id="camOpen" type="button">Use camera</button>
+        </div>
+
+        <dialog class="cam" id="camDialog" aria-label="Take a plant photo">
+          <video id="camVideo" autoplay playsinline muted></video>
+          <p class="cam-hint">Point at one leaf or flower and hold steady</p>
+          <div class="cam-bar">
+            <button type="button" id="camClose">Close</button>
+            <button type="button" id="camShot" class="cam-shot" aria-label="Take photo" disabled></button>
+            <button type="button" id="camFlip">Flip</button>
+          </div>
+        </dialog>
       </section>
 
       <!-- ============ STAGE: photo on the left, results on the right ============ -->

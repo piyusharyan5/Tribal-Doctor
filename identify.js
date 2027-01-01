@@ -738,6 +738,11 @@ function cardHtml(match, index) {
       </div>
     </div>
     ${
+      percent < 50
+        ? `<p class="sci none">Low confidence: treat this as a guess. Never eat or use a plant based on it.</p>`
+        : ""
+    }
+    ${
       hasNotes
         ? `<div class="wk">${wikiHtml(notes[lang], lang, query)}</div>`
         : ""

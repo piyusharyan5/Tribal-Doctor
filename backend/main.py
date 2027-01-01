@@ -1,6 +1,7 @@
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pathlib import Path
+import logging
 import requests
 import shutil
 import tempfile
@@ -84,10 +85,16 @@ def identify(file: UploadFile = File(...)):
                 "success": False,
                 "message": "Pl@ntNet could not find a plant in this photo."
             }
-        raise HTTPException(status_code=502, detail=f"Pl@ntNet error: {e}")
+        # Never send the error text to the browser: it contains the API key.
+        status = e.response.status_code if e.response is not None else "?"
+        logging.error("Pl@ntNet returned %s", status)
+        message = ("The daily identification limit is used up. Try again tomorrow." if status == 429
+                   else "The identification service could not read this photo.")
+        raise HTTPException(status_code=502, detail=message)
 
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        logging.error("Identification failed: %s", type(e).__name__)
+        raise HTTPException(status_code=500, detail="Identification failed. Please try again.")
 
     finally:
         # The image is only needed for this one request.

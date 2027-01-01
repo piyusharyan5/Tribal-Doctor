@@ -79,8 +79,8 @@ def recognize_plant(image_path):
             2
         )
 
-        # Only accept 50% or higher
-        if confidence < 50:
+        # Skip very weak guesses; the page shows each match's confidence
+        if confidence < 10:
             continue
 
         # 1) Names from our controlled dataset (best quality)
@@ -124,7 +124,7 @@ def recognize_plant(image_path):
         return {
             "success": False,
             "message": "No reliable plant identification found.",
-            "minimum_confidence": 50
+            "minimum_confidence": 10
         }
 
     return {

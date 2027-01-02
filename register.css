@@ -1,0 +1,26 @@
+.register { --line: rgba(24, 63, 50, .22); max-width: 900px; padding-top: 112px; padding-bottom: 72px; }
+.register [hidden] { display: none !important; }
+.register h1 { margin: 0; font: 400 clamp(36px, 6vw, 60px)/1.05 var(--font-serif); color: var(--forest); }
+.register header { padding-bottom: 20px; border-bottom: 2px solid var(--forest); }
+.register header p { margin: 8px 0 0; color: var(--muted); }
+#msg { min-height: 1.5em; font-weight: 700; color: var(--forest); }
+#entry { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px; }
+#entry label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; }
+#entry .wide { grid-column: 1 / -1; }
+#entry input, #entry textarea, #entry select, .actions input { padding: 10px 2px; border: 0; border-bottom: 1px solid var(--forest); border-radius: 0; background: transparent; font: inherit; font-weight: 400; min-width: 0; }
+#entry label.consent { flex-direction: row; align-items: flex-start; gap: 10px; }
+#entry .consent input { width: 18px; height: 18px; flex: none; accent-color: var(--forest); }
+.register button { padding: 10px 16px; border: 1px solid var(--forest); border-radius: 4px; background: transparent; color: var(--forest); font: 700 13px var(--font-sans); cursor: pointer; }
+.register button:hover, .register button[aria-pressed="true"], #entry button { background: var(--forest); color: var(--paper); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.entry { padding: 22px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.entry-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
+.entry h3 { margin: 0; font: italic 400 28px var(--font-serif); color: var(--forest); }
+.state { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--coral-ink); }
+.state.approved { color: var(--forest); }
+.entry dl { display: grid; grid-template-columns: 170px 1fr; gap: 6px 16px; margin: 14px 0; }
+.entry dt { font-size: 13px; font-weight: 700; color: var(--muted); }
+.entry dd { margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.actions input { flex: 1 1 200px; }
+@media (max-width: 640px) { #entry { grid-template-columns: 1fr; } .entry dl { grid-template-columns: 1fr; gap: 0; } .entry dd { margin-bottom: 8px; } }

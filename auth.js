@@ -267,6 +267,13 @@ function start() {
     if ($("#logout")) $("#logout").addEventListener("click", logout);
     if ($("[data-private]")) $("[data-private]").hidden = false;
     unlock();
+    if ($("#entry")) { // the field register, for students and teachers
+      try {
+        (await import("./register.js")).open({ db, user, me });
+      } catch (e) {
+        $("#who").textContent = "The register could not load: " + (e.code || e.message);
+      }
+    }
     if (needs && $("#panel")) { // only the student and teacher pages
       try {
         const panel = await import("./panel.js");

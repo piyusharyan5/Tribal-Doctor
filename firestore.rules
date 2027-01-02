@@ -53,6 +53,34 @@ service cloud.firestore {
         && request.resource.data.semester in ['1', '2', '3', '4', '5', '6', '7', '8'];
     }
 
+    // Field register. A student adds records as "pending"; only a teacher approves them.
+    // Names of knowledge holders are visible to the record's author and teachers only.
+    match /register/{id} {
+      allow read: if signedIn() && (isTeacher() || resource.data.uid == request.auth.uid);
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && get(/databases/$(database)/documents/students/$(request.auth.uid)).data.get('blocked', false) == false
+        && request.resource.data.keys().hasOnly(['uid', 'collector', 'scientific', 'local', 'use', 'place', 'holder', 'share', 'consent', 'status', 'note', 'createdAt'])
+        && request.resource.data.keys().hasAll(['uid', 'collector', 'scientific', 'local', 'use', 'place', 'holder', 'share', 'consent', 'status', 'note', 'createdAt'])
+        && request.resource.data.collector == get(/databases/$(database)/documents/students/$(request.auth.uid)).data.name
+        && request.resource.data.scientific is string && request.resource.data.scientific.size() > 0 && request.resource.data.scientific.size() <= 100
+        && request.resource.data.local is string && request.resource.data.local.size() <= 80
+        && request.resource.data.use is string && request.resource.data.use.size() <= 600
+        && request.resource.data.place is string && request.resource.data.place.size() <= 100
+        && request.resource.data.holder is string && request.resource.data.holder.size() <= 80
+        && request.resource.data.share in ['private', 'public']
+        && request.resource.data.consent == true
+        && request.resource.data.status == 'pending'
+        && request.resource.data.note == ''
+        && request.resource.data.createdAt == request.time;
+      allow update: if isTeacher()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'note'])
+        && request.resource.data.status in ['approved', 'rejected']
+        && request.resource.data.note is string && request.resource.data.note.size() <= 300;
+      // Either can remove a record, for example when consent is withdrawn.
+      allow delete: if signedIn() && (isTeacher() || resource.data.uid == request.auth.uid);
+    }
+
     // Picture and preferences. The owner writes; teachers can view.
     match /profiles/{uid} {
       allow get: if signedIn() && (request.auth.uid == uid || isTeacher());

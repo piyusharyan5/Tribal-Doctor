@@ -1873,3 +1873,88 @@ html::-webkit-scrollbar {
   background: var(--coral);
 }
 .cam-bar .cam-shot:disabled { opacity: 0.4; cursor: wait; }
+
+/* ---------- Photo review step ---------- */
+.review {
+  width: min(560px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 22px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--paper);
+  color: var(--charcoal);
+  overflow-y: auto;
+}
+.review::backdrop { background: rgba(10, 30, 22, 0.72); }
+.review-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.review h2 { margin: 0; font: 400 1.9rem/1.1 var(--serif); color: var(--forest); }
+.review button, .review-btn { font: 600 0.88rem var(--sans); cursor: pointer; }
+.review-head button, .review-actions button {
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--coral-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.review-hint { margin: 8px 0 14px; color: var(--muted); }
+.review-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.review-item {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 14px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+}
+.review-item.is-flagged { border-color: var(--coral-ink); }
+.review-item img { width: 96px; height: 96px; object-fit: cover; border-radius: 10px; }
+.review-item fieldset { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.review-item legend { margin-bottom: 6px; padding: 0; font-size: 0.82rem; font-weight: 700; }
+.review-item fieldset label { position: relative; cursor: pointer; }
+.review-item fieldset input { position: absolute; opacity: 0; pointer-events: none; }
+.review-item fieldset span {
+  display: block;
+  padding: 4px 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.82rem;
+}
+.review-item input:checked + span { background: var(--forest); border-color: var(--forest); color: #fbf7ee; }
+.review-item input:focus-visible + span { outline: 2px solid var(--coral-ink); outline-offset: 2px; }
+.review-problem { margin: 8px 0 0; font-size: 0.84rem; color: var(--coral-ink); }
+.review-problem:empty { display: none; }
+.review-actions { display: flex; gap: 16px; }
+.review-add { display: flex; gap: 10px; margin: 14px 0; }
+.review-btn {
+  position: relative;
+  flex: 1;
+  padding: 10px;
+  border: 1px solid var(--forest);
+  border-radius: 999px;
+  background: none;
+  color: var(--forest);
+  text-align: center;
+}
+.review-btn input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.review-btn:focus-within { outline: 2px solid var(--coral-ink); outline-offset: 2px; }
+.review-go {
+  width: 100%;
+  padding: 13px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--forest);
+  color: #fbf7ee;
+}
+.review-go:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ---------- Unsure answer ---------- */
+.unsure { padding: 18px 20px; border-left: 4px solid var(--coral-ink); background: var(--card); border-radius: 12px; }
+.unsure h3 { margin: 0 0 6px; font: 400 1.7rem/1.15 var(--serif); color: var(--forest); }
+.unsure p { margin: 0; }
+.possible { display: block; margin-bottom: 8px; font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+.refs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+.refs figure { margin: 0; }
+.refs img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
+.refs figcaption { margin-top: 4px; font-size: 0.68rem; line-height: 1.3; color: var(--muted); overflow-wrap: anywhere; }

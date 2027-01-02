@@ -1,4 +1,4 @@
-from fastapi import FastAPI, UploadFile, File, HTTPException
+from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pathlib import Path
 import logging
@@ -7,6 +7,7 @@ import shutil
 import tempfile
 
 from recognition import recognize_plant
+from plantnet import ORGANS
 from medicine_routes import router as medicine_router
 from portal import app as portal_app
 
@@ -46,7 +47,10 @@ def health():
 # Plain `def` (not `async def`): FastAPI runs it in a worker thread, so the
 # blocking Pl@ntNet / Wikipedia requests don't freeze the whole server.
 @app.post("/identify")
-def identify(file: list[UploadFile] = File(...)):
+def identify(
+    file: list[UploadFile] = File(...),
+    organs: list[str] = Form(default=[]),  # plant part shown in each photo
+):
 
     if len(file) > 5:
         raise HTTPException(status_code=400, detail="Please upload at most 5 photos.")
@@ -56,6 +60,9 @@ def identify(file: list[UploadFile] = File(...)):
             status_code=400,
             detail="Please upload JPG, PNG or WEBP images."
         )
+
+    if organs and (len(organs) != len(file) or any(o not in ORGANS for o in organs)):
+        raise HTTPException(status_code=400, detail="Each photo needs one valid plant part.")
 
     # Save to the OS temp folder, NOT the project folder, so Live Server does
     # not refresh mid-request. Random names: never trust the client's filename.
@@ -75,7 +82,7 @@ def identify(file: list[UploadFile] = File(...)):
                     detail="Image is too large. Please keep it under 10 MB."
                 )
 
-        return recognize_plant([str(p) for p in paths])
+        return recognize_plant([str(p) for p in paths], organs)
 
     except HTTPException:
         raise

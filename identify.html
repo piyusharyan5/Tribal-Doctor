@@ -183,8 +183,8 @@
           </p>
 
           <ul class="tips">
-            <li class="tip">One leaf, in good light</li>
-            <li class="tip">Fill most of the frame</li>
+            <li class="tip">Leaf, flower, fruit or bark</li>
+            <li class="tip">Good light, fill the frame</li>
             <li class="tip">A plain background helps</li>
           </ul>
         </div>
@@ -210,8 +210,8 @@
             </svg>
             <svg class="lf"><use href="#leaf" /></svg>
           </div>
-          <h2>Drop a leaf photo here</h2>
-          <p>Up to 5 photos of one plant. JPG, PNG or WebP.</p>
+          <h2>Drop plant photos here</h2>
+          <p>2–3 different parts work best. Up to 5, JPG, PNG or WebP.</p>
           <div class="drop-actions">
             <span class="btn btn-primary" data-magnetic
               ><span>Choose photo</span></span
@@ -234,6 +234,22 @@
             <button type="button" id="camShot" class="cam-shot" aria-label="Take photo" disabled></button>
             <button type="button" id="camFlip">Flip</button>
           </div>
+        </dialog>
+
+        <dialog class="review" id="review" aria-labelledby="reviewTitle">
+          <header class="review-head">
+            <h2 id="reviewTitle">Check your photos</h2>
+            <button type="button" id="reviewClose">Cancel</button>
+          </header>
+          <p class="review-hint" id="reviewHint" aria-live="polite"></p>
+          <ul class="review-list" id="reviewList"></ul>
+          <div class="review-add">
+            <label class="review-btn">Add photos
+              <input type="file" id="reviewInput" multiple accept="image/jpeg,image/png,image/webp" />
+            </label>
+            <button type="button" class="review-btn" id="reviewCamera">Use camera</button>
+          </div>
+          <button type="button" class="review-go" id="reviewGo">Identify plant</button>
         </dialog>
       </section>
 
@@ -331,6 +347,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="passport-data.js"></script>
 
+    <script src="photo-review.js"></script>
     <script src="identify.js"></script>
     <script src="page-transition.js"></script>
   </body>

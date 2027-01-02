@@ -551,24 +551,25 @@ window.addEventListener("pagehide", () => camDialog.close());
 /* ==========================================================================
    4. The flow: hero → scanning → results
    ========================================================================== */
-async function handle(files) {
+/* every source of photos (file picker, drop, camera) goes to the review step */
+function handle(files) {
   if (!files.length || busy) return;
-
-  if (files.length > 5 || !files.every((f) => ACCEPTED_TYPES.includes(f.type))) {
+  fileInput.value = ""; // so choosing the same photo again still fires "change"
+  const problem = TD_review.add(files);
+  if (problem) {
     shake(drop);
-    showToast("Please choose up to 5 JPG, PNG or WebP photos.");
-    fileInput.value = "";
-    return;
+    showToast(problem);
   }
+}
+
+async function scan(photos) {
+  if (!photos.length || busy) return;
 
   busy = true;
 
   if (previewUrl) URL.revokeObjectURL(previewUrl);
-  previewUrl = URL.createObjectURL(files[0]);
+  previewUrl = URL.createObjectURL(photos[0].file);
   preview.src = previewUrl;
-
-  /* clear the input so choosing the same photo again still fires "change" */
-  fileInput.value = "";
 
   try {
     await showStage();
@@ -578,7 +579,7 @@ async function handle(files) {
 
     let outcome;
     try {
-      const [data] = await Promise.all([identify(files), wait(MIN_SCAN_MS)]);
+      const [data] = await Promise.all([identify(photos), wait(MIN_SCAN_MS)]);
       outcome = { data };
     } catch (error) {
       outcome = { error };
@@ -657,14 +658,17 @@ function readDetail(data) {
   return "";
 }
 
-async function identify(files) {
+async function identify(photos) {
   if (DEMO) {
     await wait(2600);
     return MOCK;
   }
 
   const formData = new FormData();
-  files.forEach((f) => formData.append("file", f));
+  photos.forEach(({ file, organ }) => {
+    formData.append("file", file);
+    formData.append("organs", organ);
+  });
 
   /* if the page reloads mid-request (e.g. a live-reload dev server) the answer is lost; flag it */
   try {
@@ -778,7 +782,21 @@ function exploreUrlFor(match, lang) {
   return direct || wikiSearchUrl(wikiQueryFor(match), isHindi);
 }
 
-function cardHtml(match, index) {
+/* reference photos, only sent when the answer is unsure */
+function referenceHtml(images) {
+  const shown = (images || []).filter((image) => safeUrl(image.url));
+  if (!shown.length) return "";
+  return `<div class="refs">${shown
+    .map((image) => {
+      const credit = [image.author, image.license].filter(Boolean).join(", ");
+      return `<figure><a href="${esc(image.url)}" target="_blank" rel="noopener"><img src="${esc(image.url)}" alt="Reference photo${
+        image.organ ? " of " + esc(image.organ) : ""
+      }" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>${esc(credit || "Pl@ntNet")}</figcaption></figure>`;
+    })
+    .join("")}</div>`;
+}
+
+function cardHtml(match, index, unsure) {
   const scientific = match.scientific_name;
   const name = match.english_name || "Unknown plant";
   const percent = Math.round(match.confidence || 0);
@@ -792,10 +810,14 @@ function cardHtml(match, index) {
   const exploreUrl = exploreUrlFor(match, lang);
   /* Knowledge Passport: only offered when a passport exists for this plant */
   const passportId = typeof TKP_findPassportId === "function" ? TKP_findPassportId(scientific, match.english_name) : null;
-  const passportHref = typeof TKP_passportUrl === "function" ? TKP_passportUrl(match) : "";
+  /* no passport from a guess */
+  const passportHref = !unsure && typeof TKP_passportUrl === "function" ? TKP_passportUrl(match) : "";
 
-  return `<article class="card ${index === 0 ? "best" : ""}" data-i="${index}" style="--i:${index}">
-    ${index === 0 ? '<span class="badge">Best match</span>' : ""}
+  const best = index === 0 && !unsure;
+
+  return `<article class="card ${best ? "best" : ""}" data-i="${index}" style="--i:${index}">
+    ${best ? '<span class="badge">Best match</span>' : ""}
+    ${unsure ? `<span class="possible">Possibility ${index + 1}</span>` : ""}
     <div class="top">
       <div class="ident">
         <h3 class="nm">${esc(name)}</h3>
@@ -816,6 +838,7 @@ function cardHtml(match, index) {
       </div>
     </div>
     ${match.toxic ? `<p role="alert" style="color:#a11;font-weight:700">⚠ Poisonous plant. Do not eat it or use it as medicine.</p>` : ""}
+    ${unsure ? referenceHtml(match.images) : ""}
     ${[
       ["Hindi", match.hindi_name],
       ["Also called", (match.other_names || []).join(", ")],
@@ -823,7 +846,7 @@ function cardHtml(match, index) {
       ["Genus", match.genus],
     ].filter(([, v]) => v).map(([k, v]) => `<div><b>${k}:</b> ${esc(v)}</div>`).join("")}
     ${
-      percent < 50
+      percent < 50 && !unsure
         ? `<p class="sci none">Low confidence: treat this as a guess. Never eat or use a plant based on it.</p>`
         : ""
     }
@@ -848,8 +871,17 @@ function cardHtml(match, index) {
 }
 
 function render(data) {
-  matches = data.matches.slice(0, MAX_MATCHES);
-  resultsEl.innerHTML = matches.map(cardHtml).join("");
+  const unsure = data.unsure === true || (data.matches[0].confidence || 0) < 50;
+  matches = data.matches.slice(0, unsure ? 3 : MAX_MATCHES);
+
+  const notice = unsure
+    ? `<div class="unsure" role="status">
+        <h3>Not sure which plant this is</h3>
+        <p>Compare your plant with each possibility below, or try again with photos of another part. Do not eat or use it until someone who knows plants has confirmed it.</p>
+      </div>`
+    : "";
+
+  resultsEl.innerHTML = notice + matches.map((match, i) => cardHtml(match, i, unsure)).join("");
   setState("success");
   animateConfidence();
   if (HAS_GSAP && !REDUCE) magneticButtons();
@@ -991,3 +1023,7 @@ const MOCK = {
     },
   ],
 };
+/* ==========================================================================
+   8. The photo review step (photo-review.js) hands its photos back here
+   ========================================================================== */
+TD_review.onSubmit(scan);

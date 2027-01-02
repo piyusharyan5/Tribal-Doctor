@@ -51,9 +51,27 @@ def find_plant_in_dataset(scientific_name):
 # Plant recognition
 # ==========================================
 
-def recognize_plant(image_paths):
+def reference_photos(item):
+    """Up to three Pl@ntNet photos of a species, with the credit each one needs."""
+    photos = []
+    for image in item.get("images") or []:
+        urls = image.get("url") or {}
+        url = urls.get("m") or urls.get("s")
+        if url:
+            photos.append({
+                "url": url,
+                "organ": image.get("organ"),
+                "author": image.get("author"),
+                "license": image.get("license"),
+            })
+        if len(photos) == 3:
+            break
+    return photos
 
-    result = identify_plant(image_paths)
+
+def recognize_plant(image_paths, organs=None):
+
+    result = identify_plant(image_paths, organs)
 
     results = result.get("results", [])
 
@@ -65,11 +83,12 @@ def recognize_plant(image_paths):
 
     matches = []
 
-    # Unsure about the best guess? Show the other possibilities too.
+    # Unsure about the best guess? Then show three possibilities and let the
+    # person compare, instead of naming one answer.
     unsure = results[0].get("score", 0) < 0.5
-    minimum = 1 if unsure else 10
+    minimum = 0 if unsure else 10
 
-    for item in results[:5]:
+    for item in results[:3 if unsure else 5]:
 
         species = item.get("species", {})
 
@@ -132,7 +151,8 @@ def recognize_plant(image_paths):
             "family": (species.get("family") or {}).get("scientificNameWithoutAuthor"),
             "genus": (species.get("genus") or {}).get("scientificNameWithoutAuthor"),
             "confidence": confidence,
-            "wikipedia": wikipedia
+            "wikipedia": wikipedia,
+            "images": reference_photos(item) if unsure else []
         })
 
     if not matches:
@@ -144,5 +164,6 @@ def recognize_plant(image_paths):
 
     return {
         "success": True,
+        "unsure": unsure,
         "matches": matches
     }

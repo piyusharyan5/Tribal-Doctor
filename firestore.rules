@@ -56,7 +56,9 @@ service cloud.firestore {
     // Field register. A student adds records as "pending"; only a teacher approves them.
     // Names of knowledge holders are visible to the record's author and teachers only.
     match /register/{id} {
-      allow read: if signedIn() && (isTeacher() || resource.data.uid == request.auth.uid);
+      allow read: if signedIn() && (isTeacher() || resource.data.uid == request.auth.uid
+        // an approved record cleared for publishing is a passport any member can see
+        || (resource.data.status == 'approved' && resource.data.share == 'public'));
       allow create: if signedIn()
         && request.resource.data.uid == request.auth.uid
         && get(/databases/$(database)/documents/students/$(request.auth.uid)).data.get('blocked', false) == false

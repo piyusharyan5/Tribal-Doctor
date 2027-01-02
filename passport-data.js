@@ -16,7 +16,7 @@
 (function () {
   "use strict";
 
-  /* Fully documented record(s) */
+  /* SAMPLE record to show the layout. Not real community data. */
   const DOCUMENTED = [
     {
       id: "TKP-000125",
@@ -28,25 +28,25 @@
         family: "Solanaceae",
         localNames: "Ashwagandha, Asgandh",
       },
-      region: "Palamu, Jharkhand",
-      origin: { main: "Palamu", sub: "Jharkhand" },
-      coords: "24.0° N   84.1° E",
-      source: "Community contribution",
-      community: "Example Community",
+      region: "Sample region",
+      origin: { main: "Sample", sub: "Not a real record" },
+      coords: "—",
+      source: "Sample record, not real community data",
+      community: "Sample only",
       year: "2026",
-      issued: "12 Jan 2026",
-      status: "Documented",
+      issued: "—",
+      status: "Sample",
       contributor: {
-        name: "Example Contributor",
-        community: "Example Community",
+        name: "Sample contributor",
+        community: "Sample only",
       },
       knowledge: {
-        use: "Documented by the community as a restorative root taken during recovery and seasonal weakness.",
+        use: "Sample text. Documented by the community as a restorative root taken during recovery and seasonal weakness.",
         method:
-          "Root is cleaned, dried in shade, ground to powder and mixed with warm milk or water.",
+          "Sample text. Root is cleaned, dried in shade, ground to powder and mixed with warm milk or water.",
         part: "Root",
         context:
-          "Shared within families in colder months and passed from elders to younger members.",
+          "Sample text. Shared within families in colder months and passed from elders to younger members.",
       },
       images: {
         hero: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJ5BAMdWkwqqMbOdZo6HeIMtwCPd3driYsUbBTUfgJcQ&s=10",

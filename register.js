@@ -11,6 +11,7 @@ export async function open({ db, user, me }) {
   const form = $("#entry");
   const say = (text) => ($("#msg").textContent = text);
   const records = collection(db, "register");
+  let published = [];
   let rows = [], filter = teacher ? "pending" : "all";
 
   function button(text, work) {
@@ -46,9 +47,29 @@ export async function open({ db, user, me }) {
     return box;
   }
 
+  // An approved record that may be published, laid out as a printable passport.
+  function passport(r) {
+    const box = el("article", "passport");
+    const facts = el("dl");
+    [["Local name", r.local], ["Use, as told", r.use], ["Village and district", r.place], ["Told by", r.holder || "Name withheld"],
+      ["Recorded by", r.collector], ["Checked by", "A teacher, for this register"]]
+      .forEach(([k, v]) => facts.append(el("dt", "", k), el("dd", "", v)));
+    const print = el("button", "", "Print passport");
+    print.type = "button";
+    print.onclick = () => {
+      box.classList.add("printing");
+      window.print();
+      box.classList.remove("printing");
+    };
+    box.append(el("p", "state", "Plant passport · TKR-" + r.id.slice(0, 6).toUpperCase()), el("h3", "", r.scientific), facts,
+      el("p", "small", "Records what one person shared. It is not medical advice or proof of safety."), print);
+    return box;
+  }
+
   function draw() {
-    const found = rows.filter((r) => filter === "all" || r.status === filter);
-    $("#list").replaceChildren(...(found.length ? found.map(card) : [el("p", "empty", "No records here yet.")]));
+    const shown = filter === "passports";
+    const found = shown ? published : rows.filter((r) => filter === "all" || r.status === filter);
+    $("#list").replaceChildren(...(found.length ? found.map(shown ? passport : card) : [el("p", "empty", "No records here yet.")]));
     for (const key of ["pending", "approved", "rejected"]) $("#n-" + key).textContent = rows.filter((r) => r.status === key).length;
     document.querySelectorAll("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === filter)));
     if (window.gsap && !matchMedia("(prefers-reduced-motion: reduce)").matches)
@@ -59,6 +80,13 @@ export async function open({ db, user, me }) {
     const snap = await getDocs(teacher ? records : query(records, where("uid", "==", user.uid)));
     rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }))
       .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+    try {
+      const open = await getDocs(query(records, where("status", "==", "approved"), where("share", "==", "public")));
+      published = open.docs.map((d) => ({ id: d.id, ...d.data() }));
+    } catch (e) {
+      published = []; // older rules: the register itself still works
+    }
+    $("#n-passports").textContent = published.length;
     draw();
   }
 

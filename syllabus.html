@@ -20,6 +20,7 @@
     </script>
     <link rel="stylesheet" href="shop.css" />
     <link rel="stylesheet" href="plants.css" />
+      <link rel="stylesheet" href="practice.css" />
   </head>
   <body class="lib-page">
     
@@ -52,15 +53,34 @@
     </div>
 
     <main>
-      <div class="page-head">
-        <p class="eyebrow is-in">Ranchi University · FYUGP Botany, 2025-26 onward</p>
-        <h1>Study by your syllabus.</h1>
-        <p>Draft notes, not yet checked by faculty. For study only, not medical advice. This is an independent site, not an official Ranchi University page.</p>
-      </div>
-      <div class="container kn">
-        <p class="lib-source">Unit outlines are summarised from the <a id="src" target="_blank" rel="noopener">official syllabus (PDF)</a>. Plant facts have no verified source yet; the links under each plant are for checking them.</p>
-        <nav class="sem-nav" aria-label="Semesters"><a href="semester1.html">Sem I</a><a href="semester2.html">Sem II</a><a href="semester3.html">Sem III</a><a href="semester4.html">Sem IV</a><a href="semester5.html">Sem V</a><a href="semester6.html">Sem VI</a><a href="semester7.html">Sem VII</a><a href="semester8.html">Sem VIII</a></nav>
-        <div id="papers"><p>Loading syllabus…</p></div>
+      <div class="container practice">
+        <div class="plan-top">
+          <div>
+            <p class="marks">Ranchi University · FYUGP Botany</p>
+            <h1>Build your next test.</h1>
+          </div>
+          <dl class="tally"><div><dt>Known</dt><dd id="known">0</dd></div><div><dt>Questions</dt><dd id="total">–</dd></div><div><dt>To revise</dt><dd id="wrong">0</dd></div></dl>
+        </div>
+        <nav id="sems" class="plain" aria-label="Semester"></nav>
+        <div class="plan">
+          <div id="picker"><p>Loading…</p></div>
+          <aside class="builder" aria-label="Test settings">
+            <h2>Your test</h2>
+            <h3>Question type</h3><div class="row" id="marks"></div>
+            <h3>How many</h3><div class="row" id="count"></div>
+            <h3>Timer</h3><div class="row" id="time"></div>
+            <h3>From</h3><div class="row" id="from"></div>
+            <h3>Order</h3><div class="row" id="order"></div>
+            <p id="match" aria-live="polite"></p>
+            <button type="button" id="start" disabled>Start</button>
+          </aside>
+        </div>
+        <details class="syllabus-notes">
+          <summary>Official unit outlines and plant notes</summary>
+          <p class="lib-source">Unit outlines are summarised from the <a id="src" target="_blank" rel="noopener">official syllabus (PDF)</a>. For study only, not medical advice. This is an independent site, not an official Ranchi University page.</p>
+          <nav class="sem-nav" aria-label="Semester chapters"><a href="semester1.html">Sem I</a><a href="semester2.html">Sem II</a><a href="semester3.html">Sem III</a><a href="semester4.html">Sem IV</a><a href="semester5.html">Sem V</a><a href="semester6.html">Sem VI</a><a href="semester7.html">Sem VII</a><a href="semester8.html">Sem VIII</a></nav>
+          <div id="papers"><p>Loading syllabus…</p></div>
+        </details>
       </div>
     </main>
 
@@ -71,6 +91,7 @@
       </div>
     </footer>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="page-transition.js"></script>
     <script src="syllabus.js"></script>
     <script>
@@ -80,5 +101,6 @@
         e.currentTarget.setAttribute("aria-expanded", String(open));
       });
     </script>
+    <script src="plan.js"></script>
   </body>
 </html>

@@ -5,6 +5,7 @@
   const KEY = "td-practice";
   let done = {};
   try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { /* storage blocked */ }
+  let asked = location.search;
   let papers = [], sem = Math.min(8, Math.max(1, Number(new URLSearchParams(location.search).get("sem")) || 1));
 
   function parse(lines) {
@@ -58,6 +59,7 @@
   const canMock = (p) => /^MJ/.test(p.name) && !/Practical/.test(p.name);
 
   function view(title, items, note) {
+    clearInterval(ticking);
     const main = $("#questions");
     const head = el("h2", title);
     const meter = el("p", "", "meter");
@@ -74,6 +76,40 @@
     const pick = (marks, n) => shuffle(all(paper).filter((i) => i.marks === marks)).slice(0, n);
     view("Mock test: " + paper.name, [...pick(1, 5), ...pick(5, 2), ...pick(15, 6)],
       "75 marks, 3 hours. Answer all 1 and 5 mark questions and any four 15 mark questions.");
+  }
+
+  // A test set up on the syllabus page arrives in the address bar.
+  let ticking = 0;
+  function custom() {
+    const q = new URLSearchParams(asked);
+    if (!q.get("units") || Number(q.get("sem")) !== sem) return false;
+    asked = ""; // picking another semester afterwards browses normally
+    const marks = (q.get("marks") || "").split(",").map(Number);
+    const from = q.get("from");
+    let items = q.get("units").split(",").flatMap((key) => {
+      const [p, u] = key.split(".").map(Number);
+      return papers[p]?.units[u]?.items || [];
+    }).filter((i) => marks.includes(i.marks) && (from === "new" ? !done[i.id] : from === "wrong" ? done[i.id] === -1 : true));
+    if (!items.length) return false;
+    const n = Number(q.get("n")) || items.length;
+    if (q.get("order") === "shuffle") items = shuffle(items).slice(0, n);
+    else items = shuffle(items).slice(0, n).sort((a, b) => items.indexOf(a) - items.indexOf(b));
+    view("Your test", items);
+    const minutes = Number(q.get("time"));
+    if (minutes) {
+      const clock = el("p", "", "clock");
+      clock.setAttribute("role", "timer");
+      const end = Date.now() + minutes * 60000;
+      const tick = () => {
+        const left = Math.max(0, Math.round((end - Date.now()) / 1000));
+        clock.textContent = left ? `Time left ${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}` : "Time is up. Now check your answers.";
+        if (!left) clearInterval(ticking);
+      };
+      tick();
+      ticking = setInterval(tick, 1000);
+      $("#questions").prepend(clock);
+    }
+    return true;
   }
 
   function outline() {
@@ -112,7 +148,7 @@
       const lines = await res.json();
       if (sem !== n) return; // another semester was picked meanwhile
       papers = parse(lines);
-      view(papers[0].units[0].name, papers[0].units[0].items);
+      if (!custom()) view(papers[0].units[0].name, papers[0].units[0].items);
     } catch (e) {
       $("#questions").replaceChildren(el("p", "Questions could not load. Open the site through a server, not as a file."));
     }

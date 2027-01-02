@@ -40,10 +40,19 @@
   const FIELDS = [["family", "Family"], ["part", "Part used"], ["constituents", "Key constituents"], ["group", "Chemical class"], ["use", "Traditional or historical use"], ["caution", "Caution"]];
   let plants = [], families = {};
 
+  // ---------- motion ----------
+  const enter = (nodes, options) => {
+    if (!window.gsap || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    gsap.from(nodes, { opacity: 0, y: 18, duration: 0.55, stagger: 0.04, ease: "power3.out", clearProps: "all", ...options });
+  };
+  enter(".cd-head > *", { stagger: 0.08 });
+  enter(".cd-tabs button", { x: -16, y: 0 });
+
   // ---------- tabs ----------
   document.querySelectorAll("[data-tab]").forEach((tab) => tab.addEventListener("click", () => {
     document.querySelectorAll("[data-tab]").forEach((t) => t.setAttribute("aria-pressed", String(t === tab)));
     document.querySelectorAll(".cd-panel").forEach((p) => (p.hidden = p.id !== tab.dataset.tab));
+    enter($(tab.dataset.tab).children);
   }));
 
   // ---------- monographs ----------
@@ -222,6 +231,7 @@
       plants.forEach((p, i) => ["left", "right"].forEach((side) => $(side).add(new Option(`${p.common} (${p.scientific})`, i))));
       $("right").value = 1;
       monographs();
+      enter([...$("list").children].slice(0, 12));
       compare();
       $("q").addEventListener("input", monographs);
       $("group").addEventListener("change", monographs);

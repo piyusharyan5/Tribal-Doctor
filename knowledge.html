@@ -52,20 +52,22 @@
     </div>
 
     <main>
-      <div class="page-head">
-        <p class="eyebrow is-in">Knowledge</p>
-        <h1>College study desk.</h1>
-        <p>Pharmacognosy and field botany for degree students. For study only, not for treatment.</p>
-      </div>
       <div class="container cd">
+        <header class="cd-head">
+          <p class="cd-kicker">Knowledge</p>
+          <h1>College study desk.</h1>
+          <p>Pharmacognosy and field botany for degree students. For study only, not for treatment.</p>
+        </header>
         <p class="lib-warning"><strong>Draft notes.</strong> Not yet reviewed by faculty. Check every fact against your textbook or pharmacopoeia before using it in an exam or report.</p>
+        <div class="cd-desk">
         <nav class="cd-tabs" aria-label="Study tools">
-          <button type="button" data-tab="monographs" aria-pressed="true">Monographs</button>
-          <button type="button" data-tab="practice" aria-pressed="false">Exam practice</button>
-          <button type="button" data-tab="compare" aria-pressed="false">Compare</button>
-          <button type="button" data-tab="record" aria-pressed="false">Field record</button>
-          <button type="button" data-tab="safety" aria-pressed="false">Safety lesson</button>
+          <button type="button" data-tab="monographs" aria-pressed="true"><strong>Monographs</strong><span>Parts, compounds and cautions</span></button>
+          <button type="button" data-tab="practice" aria-pressed="false"><strong>Exam practice</strong><span>Ten questions, then revise</span></button>
+          <button type="button" data-tab="compare" aria-pressed="false"><strong>Compare</strong><span>Two plants side by side</span></button>
+          <button type="button" data-tab="record" aria-pressed="false"><strong>Field record</strong><span>Herbarium labels and CSV</span></button>
+          <button type="button" data-tab="safety" aria-pressed="false"><strong>Safety lesson</strong><span>Poisonous plants and first steps</span></button>
         </nav>
+        <div class="cd-body">
 
         <section id="monographs" class="cd-panel">
           <div class="cd-row">
@@ -188,6 +190,8 @@
           </div>
         </section>
         </section>
+        </div>
+        </div>
       </div>
     </main>
 
@@ -199,6 +203,7 @@
     </footer>
 
     <script src="page-transition.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="knowledge.js"></script>
   </body>
 </html>
